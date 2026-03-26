@@ -4,6 +4,7 @@ import Home from './Pages/Homepage'
 import MainLayout from './Layout/MainLayout'
 import Login from './Pages/Login'
 import Place_order from './Pages/Place_order'
+import Works from './Pages/Works'
 
 const App = () => {
   const router = createBrowserRouter([
@@ -22,7 +23,11 @@ const App = () => {
         {
           path: "place_order",  
           element: <Place_order />,
-        }
+        },
+        {
+          path:"works",
+          element:<Works/>
+        },
       ],
     },
   ])

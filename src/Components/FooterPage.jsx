@@ -48,6 +48,7 @@ const FooterPage = () => {
         </div>
 
         <div className="footer-bottom">
+          <hr class="border-t border-gray-300 my-4"></hr>
           <p>2025 Comfort plus. All rights reserved.</p>
         </div>
 

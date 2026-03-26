@@ -1,27 +1,18 @@
 import React from "react";
 import "../styles/Home.css";
+import home from "../assets/home.png"
+import s1 from "../assets/s1.png"
+import s2 from "../assets/s2.png"
+import s3 from "../assets/s3.png"
+import s4 from "../assets/s4.png"
+import call from "../assets/call.png"
+import {services} from "../utils/comfort.js"
+
+
 
 const Home = () => {
   return (
     <div>
-
-      {/* <header className="id">
-        <img src="public/a-clean-and-modern-logo-design-for-a-lau_5DAETxYHTqulqJAGCTu4eQ_T5xMekirR7KUYSCj8gLUyg (1) 1.svg" alt="" srcset="" />
-
-        <ul className="nav-links">
-          <li><a href="/#">Home</a></li>
-          <li><a href="/#">Services</a></li>
-          <li><a href="/#">How It Works</a></li>
-          <li><a href="/#">Pricing</a></li>
-          <li><a href="/#">About Us</a></li>
-          <li><a href="/#">Contact</a></li>
-        </ul> */}
-
-        {/* <div className="nav-buttons">
-          <button className="pickup-btn">Schedule Pickup</button>
-          <button className="login-btn">Log In</button>
-        </div> */}
-      {/* </header> */}
 
 
       <section className="hero">
@@ -43,7 +34,7 @@ const Home = () => {
         </div>
 
         <div className="hero-image">
-          <img src="public/using-washing-machine-detergent-bottles-illustration 1.png" alt="" />
+          <img src={home}/>
         </div>
 
       </section>
@@ -79,68 +70,58 @@ const Home = () => {
       </section>
 
 
-      <section className="services">
+{/* OUR SERVICES */}
 
-        <h2>Our Services</h2>
-
-        <div className="service-grid">
-
-          <div className="service-card">
-            <img src="public/Rectangle 485.png" alt="" />
-            <h4>Wash & Fold</h4>
-            <p>Everyday laundry washed, dried and neatly folded.</p>
-          </div>
-
-          <div className="service-card">
-            <img src="public/Laundry and garment care services 2.png" alt="" />
-            <h4>Dry Cleaning</h4>
-            <p>Professional cleaning for suits, dresses and delicate items.</p>
-          </div>
-
-          <div className="service-card">
-            <img src="public/Laundry and garment care services 3.png" alt="" />
-            <h4>Pressed Ironing</h4>
-            <p>Crisp wrinkle-free clothes ready for any occasion.</p>
-          </div>
-
-          <div className="service-card">
-            <img src="public/Laundry and garment care services 4.png" alt="" />
-            <h4>Repair & Alterations</h4>
-            <p>Mending tears, button replacement and fitting.</p>
-          </div>
-
+<div className="bg-[#F3F4F6] py-16">
+  <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    {services.map((s) => (
+      <div key={s.id} className="bg-[#E5E7EB] rounded-2xl  ">
+        <img src={s3} className="w-full h-48 object-cover rounded-t-2xl"/>
+        <div className="p-5">
+          <h4 className="font-semibold text-lg mb-2">{s.title}</h4>
+          <p className="text-sm text-gray-700 leading-relaxed">{s.description}</p>
         </div>
+      </div>
+    ))}
+  </div>
 
-      </section>
+</div>
+
+{/* HOW IT WORKS */}
+
+   <div className="my-30 ">
+<h2 className="text-2xl font-bold text-center">How It Works</h2>
+<p className="text-center text-sm pb-20"> Clean laundry in 3 simple steps.</p>
+
+<div className="relative flex justify-between items-center max-w-4xl mx-auto">
+
+  <div className="absolute top-5 left-1/8 right-1/8  h-[2px] bg-gray-300 z-0"></div>
+
+  <div className="flex flex-col items-center relative z-10">
+    <div className="w-10 h-10 flex items-center justify-center rounded-full  text-[#3A82A4] bg-[#BACCD4] font-bold ">01
+    </div>
+    <h4 className="mt-3 font-semibold">Schedule Pickup</h4>
+    <p className="text-sm text-gray-500 text-center">Book a slot via website or app.</p>
+  </div>
+
+  <div className="flex flex-col items-center relative z-10">
+    <div className="w-10 h-10 flex items-center justify-center rounded-full  text-[#3A82A4] bg-[#BACCD4] font-bold">02
+    </div>
+    <h4 className="mt-3 font-semibold">We Clean</h4>
+    <p className="text-sm text-gray-500 text-center">Expert washing, drying and folding.</p>
+  </div>
+  <div className="flex flex-col items-center relative z-10">
+    <div className="w-10 h-10 flex items-center justify-center rounded-full  text-[#3A82A4] bg-[#BACCD4] font-bold">03
+    </div>
+    <h4 className="mt-3 font-semibold">We Deliver</h4>
+    <p className="text-sm text-gray-500 text-center"> Fresh clothes delivered to your door.</p>
+  </div>
+</div>
+</div>
 
 
-      <section className="steps">
 
-        <h2>How It Works</h2>
 
-        <div className="step-line">
-
-          <div className="step">
-            <div className="step-number">01</div>
-            <h4>Schedule Pickup</h4>
-            <p>Book a slot via website or app.</p>
-          </div>
-
-          <div className="step">
-            <div className="step-number">02</div>
-            <h4>We Clean</h4>
-            <p>Expert washing, drying and folding.</p>
-          </div>
-
-          <div className="step">
-            <div className="step-number">03</div>
-            <h4>We Deliver</h4>
-            <p>Fresh clothes delivered to your door.</p>
-          </div>
-
-        </div>
-
-      </section>
       <div>
 
       <section className="trusted-section">
@@ -220,27 +201,18 @@ const Home = () => {
 
       </section>
 
+<div className="text-center py-20">
+        <h2 className="text-[35px]">Ready for Fresh, Clean Clothes?</h2>
 
-      <section className="cta-section">
-
-        <h2>Ready for Fresh, Clean Clothes?</h2>
-
-        <p>
-          Schedule your first pickup today and experience the convenience of
-          professional laundry care delivered to your door.
+        <p className="text-[#006A55] pt-3">Schedule your first pickup today and experience the convenience of <br />professional laundry care delivered to your door.
         </p>
-
-        <div className="cta-buttons">
-          <button className="btn-primary">Schedule Your Pickup</button>
-          <button className="btn-outline">Call Us Now</button>
-        </div>
-
-      </section>
-
-
-      
+<div className="pt-5 flex gap-10 justify-center">
+  <button className="bg-[#8AB3C6] px-10 py-2 text-white rounded-md">Schedule Your Pickup</button>
+<button className="px-10 py-2 text-[#3A82A4] rounded-md border border-[#3A82A4] flex items-center gap-2">
+  <img src={call}/>Call Us Now</button>
+</div>
+</div>   
     </div>
-
     </div>
   );
 };
