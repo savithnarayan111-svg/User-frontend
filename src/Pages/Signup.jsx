@@ -1,60 +1,75 @@
 import React from "react";
-import "../styles/signup.css";
 
 const Signup = () => {
+
+  const handleSubmit = (e) => {
+    e.preventDefault();   // stops page reload
+    e.target.reset();     // clears all form fields
+  };
+
   return (
-    <div className="page">
+    <div className="bg-gray-100 min-h-screen flex justify-center items-center">
 
-      <header className="navbar">
-        <img src="public/a-clean-and-modern-logo-design-for-a-lau_5DAETxYHTqulqJAGCTu4eQ_T5xMekirR7KUYSCj8gLUyg (1) 1.svg" alt="" srcset="" />
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white w-[360px] p-8 rounded-[10px] shadow-lg"
+      >
 
+        <h2 className="text-center text-xl font-semibold mb-1">
+          Create Account
+        </h2>
 
-        <nav className="nav-links">
-          <a href="#">Home</a>
-          <a href="#">Services</a>
-          <a href="#">How It Works</a>
-          <a href="#">Pricing</a>
-          <a href="#">About Us</a>
-          <a href="#">Contact</a>
-        </nav>
+        <p className="text-center text-gray-500 text-sm mb-5">
+          Join Comfort Plus today
+        </p>
 
-        <div className="nav-buttons">
-          <button className="pickup">Schedule Pickup</button>
-          <button className="login">Log in</button>
-        </div>
-      </header>
+        <label className="text-sm mt-3 block">Full Name</label>
+        <input
+          type="text"
+          placeholder="Enter Full Name"
+          className="w-full p-2.5 mt-1 border border-gray-300 rounded-md bg-gray-100"
+        />
 
-      <div className="form-container">
-        <div className="form-card">
+        <label className="text-sm mt-3 block">Email Address</label>
+        <input
+          type="email"
+          placeholder="your@gmail.com"
+          className="w-full p-2.5 mt-1 border border-gray-300 rounded-md bg-gray-100"
+        />
 
-          <h2>Create Account</h2>
-          <p className="subtitle">Join Comfort Plus today</p>
+        <label className="text-sm mt-3 block">Phone Number</label>
+        <input
+          type="tel"
+          placeholder="1234567890"
+          className="w-full p-2.5 mt-1 border border-gray-300 rounded-md bg-gray-100"
+        />
 
-          <label>Full Name</label>
-          <input type="text" placeholder="Enter Full Name" />
+        <label className="text-sm mt-3 block">Password</label>
+        <input
+          type="password"
+          placeholder="Enter Password"
+          className="w-full p-2.5 mt-1 border border-gray-300 rounded-md bg-gray-100"
+        />
 
-          <label>Email Address</label>
-          <input type="email" placeholder="Your@gmail.com" />
+        <button
+          type="submit"
+          className="w-full mt-5 p-2.5 rounded-md bg-[#3a7f9c] text-white font-medium"
+        >
+          Create Account
+        </button>
 
-          <label>Phone number</label>
-          <input type="text" placeholder="1234567890" />
+        <p className="text-xs text-gray-500 text-center mt-3">
+          By creating an account, you agree to our Terms of Service and Privacy Policy.
+        </p>
 
-          <label>Password</label>
-          <input type="password" placeholder="1234567890" />
+        <p className="text-center text-sm mt-2">
+          Already have an account?{" "}
+          <span className="text-[#2a86b6] cursor-pointer">
+            Sign In
+          </span>
+        </p>
 
-          <button className="create-btn">Create Account</button>
-
-          <p className="terms">
-            By creating an account, you agree to our Terms of Service
-            and Privacy Policy.
-          </p>
-
-          <p className="signin">
-            Already have an account ? <span>Sign In</span>
-          </p>
-
-        </div>
-      </div>
+      </form>
 
     </div>
   );

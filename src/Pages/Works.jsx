@@ -1,7 +1,8 @@
 import React from 'react'
 import works from "../assets/works.png"
-import clock from "../assets/clock.png"
+import normal from "../assets/normal.png"
 import express from "../assets/express.png"
+import  verify from "../assets/verify.png"
 
 
 const Works = () => {
@@ -19,24 +20,53 @@ const Works = () => {
 </section>
 
  <div className='flex gap-15 justify-between justify-center py-20' >
+
      {/* normal wash */}
-    <div className='border border-1 rounded-lg py-5 pr-30 pl-10'>
-        <img src={clock} alt="" />
-        <h2 className='font-bold py-2 pt-5'>Normal Service</h2>
+     
+   <div className='border rounded-lg py-5 pr-30 pl-10'>
+    <img src={normal} />
+    <h2 className='font-bold py-2 pt-5'>Normal Service</h2>
+    <div className='flex items-center gap-2'>
+        <img src={verify} />
         <p>Standard turnaround time of 48 hours. Perfect for <br /> your regular weekly laundry.</p>
-        <p className='py-5'>Collected today, delivered day after tomorrow</p>
-        <p>Best value pricing</p>
-        <p className='py-5'>Available for all service types</p>
     </div>
+    <div className='flex items-center gap-2 py-5'>
+        <img src={verify} />
+        <p className='text-sm'>Collected today, delivered day after tomorrow</p>
+    </div>
+    <div className='flex items-center gap-2'>
+        <img src={verify} />
+        <p className='text-sm'>Best value pricing</p>
+    </div>
+    <div className='flex items-center gap-2 py-5'>
+        <img src={verify} />
+        <p className='text-sm'>Available for all service types</p>
+    </div>
+
+</div>
          {/* express wash */}
-    <div className='border border-1 rounded-lg py-5 pr-30 pl-10'>
-        <img src={express} alt="" />
-        <h2 className='font-bold py-2 pt-5'>Express Service</h2>
+
+   <div className='border rounded-lg py-5 pr-30 pl-10'>
+    <img src={express} />
+    <h2 className='font-bold py-2 pt-5'>Express Service</h2>
+    <div className='flex items-center gap-2'>
+        <img src={verify} />
         <p>Quick turnaround in 24 hours. Ideal when you need <br /> your clothes back fast.</p>
-        <p className='py-5 text-sm'>Collected today, delivered tomorrow</p>
-        <p className='text-sm'>50% surcharge applies</p>
-        <p className='py-5 text-sm'>Prioritized handling</p>
     </div>
+    <div className='flex items-center gap-2 py-5'>
+        <img src={verify} />
+        <p className='text-sm'>Collected today, delivered tomorrow</p>
+    </div>
+    <div className='flex items-center gap-2'>
+        <img src={verify} />
+        <p className='text-sm'>50% surcharge applies</p>
+    </div>
+    <div className='flex items-center gap-2 py-5'>
+        <img src={verify} />
+        <p className='text-sm'>Prioritized handling</p>
+    </div>
+
+</div>
     
  </div>
 

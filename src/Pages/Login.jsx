@@ -3,11 +3,7 @@ import "../styles/Login.css";
 
 const Login = () => {
   return (
-    <div className="login-page">
-
-    <header className="navbar">
-        <img src="public/a-clean-and-modern-logo-design-for-a-lau_5DAETxYHTqulqJAGCTu4eQ_T5xMekirR7KUYSCj8gLUyg (1) 1.svg" alt="" srcset="" />
-      </header>
+    // <div className="login-page">
 
       <div className="login-container">
         <div className="login-card">
@@ -52,7 +48,7 @@ const Login = () => {
           
         </div>
       </div>
-    </div>
+    // </div>
   );
 };
 

@@ -1,6 +1,32 @@
 import React from 'react'
+import axios from 'axios'
+import api from '../api/api';
 
 const Place_order = () => {
+    const handleSubmit=async (e) => {
+        e.preventDefault();
+
+        const formData= {
+            name:e.target.name.value,
+            phone:e.target.phone.value,
+            email:e.target.email.value,
+            street:e.target.street.value,
+            city:e.target.city.value,
+            zipcode:e.target.zipcode.value,
+            service:e.target.service.value,
+            date:e.target.date.value,
+            time:e.target.time.value,
+        };
+try {
+    const res =await api.post("user/place_order/",formData);
+    console.log(res.data);
+    alert("Order Confirmed")
+}
+catch(error){
+    alert("failed")
+}
+    };
+
   return (
    <section className='max-w-4xl  mx-auto my-10 rounded-xl shadow-lg'>
     <div className=' mt-[30px] '>
@@ -11,23 +37,23 @@ const Place_order = () => {
         <div className='bg-[#DEEDF4]'>
 
 {/* #CONTACT INFORMATION */}
-
+<form onSubmit={handleSubmit}>
 <div className="px-[50px] py-5">
     <h1 className="text-lg pb-5 font-semibold">Contact Information</h1>
     <div className="space-y-4">
         <div className="flex gap-4">    
             <div className="flex-1">
                 <h3 className="pb-1">Full Name</h3>
-                <input  type="text" placeholder="Enter Full Name" className="w-full h-[50px] bg-white p-2 text-sm rounded-md"/>
+                <input  type="text" placeholder="Enter Full Name" className="w-full h-[50px] bg-white p-2 text-sm rounded-md" name="name"/>
             </div>
             <div className="flex-1">
                 <h3 className="pb-1">Phone Number</h3>
-                <input  type="text" placeholder="1234567890" className="w-full h-[50px] bg-white p-2 text-sm rounded-md"/>
+                <input  type="text" placeholder="1234567890" className="w-full h-[50px] bg-white p-2 text-sm rounded-md" name="phone"/>
             </div>
         </div>
         <div>
             <h3 className="pb-1">Email Address</h3>
-            <input type="text" placeholder="Your @gmail.com" className="w-full h-[50px] bg-white p-2 text-sm rounded-md"/>
+            <input type="text" placeholder="Your @gmail.com" className="w-full h-[50px] bg-white p-2 text-sm rounded-md" name="email"/>
         </div>
     </div>
 </div>
@@ -41,17 +67,17 @@ const Place_order = () => {
 
         <div>
             <h3 className="pb-1">Street Address</h3>
-            <input type="text" placeholder="123 Main st, Apt 4B" className="w-full h-[50px] bg-white p-2 text-sm rounded-md" />
+            <input type="text" placeholder="123 Main st, Apt 4B" className="w-full h-[50px] bg-white p-2 text-sm rounded-md" name="street" />
         </div>
 
         <div className="flex gap-4">
             <div className="flex-1">
                 <h3 className="pb-1">City</h3>
-                <input type="text" placeholder="New  York" className="w-full h-[50px] bg-white p-2 text-sm rounded-md" />
+                <input type="text" placeholder="New  York" className="w-full h-[50px] bg-white p-2 text-sm rounded-md" name="city"/>
             </div>
             <div className="flex-1">
                 <h3 className="pb-1">Zip Code</h3>
-                <input type="text" placeholder="10001" className="w-full h-[50px] bg-white p-2 text-sm rounded-md"/>
+                <input type="text" placeholder="10001" className="w-full h-[50px] bg-white p-2 text-sm rounded-md" name="zipcode"/>
             </div>
         </div>
     </div>
@@ -66,35 +92,81 @@ const Place_order = () => {
 
         <div>
     <h3 className="pb-1">Select Service</h3>
-<select className="w-full h-[50px] bg-white p-2 text-sm rounded-md">
-    <option value="" disabled selected hidden>
-        Choose option
+<select defaultValue="" className="w-full h-[50px] bg-white p-2 text-sm rounded-md" name="service">
+    <option value=""  disabled  hidden >
+    select a service..
     </option>
-    <option value="web">Web Development</option>
-    <option value="app">App Development</option>
-    <option value="design">UI/UX Design</option>
+    <option value="wash">Wash & Fold</option>
+    <option value="dey">Dry Cleaning</option>
+    <option value="iron">Ironing Only</option>
+    <option value="repair">Repair & Alterations</option>
+
 </select>
+
+
         </div>
+
+        
+
+
+
+
+<h3 className="pb-2">Select Size</h3>
+<div className='flex space-x-9'>
+<label className="flex items-center gap-2 font-bold">
+  <input type="radio" name="size" value="small" />
+  Small
+</label>
+
+<label className="flex items-center gap-2 font-bold">
+  <input type="radio" name="size" value="large" />
+  Large
+</label>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         <div className="flex gap-4">
             <div className="flex-1">
                
             <h3 className="pb-1">Select Date:</h3>
-                <input type="date"   className="w-full h-[50px] bg-white p-2 text-sm rounded-md" />
+                <input type="date" className="w-full h-[50px] bg-white p-2 text-sm rounded-md" name="date"/>
             </div>
             <div className="flex-1">
-                <h3 className="pb-1">Email Address</h3>
-                <input type="text" placeholder="Your @gmail.com" className="w-full h-[50px] bg-white p-2 text-sm rounded-md"/>
+                <h3 className="pb-1">Time</h3>
+    <select className="w-full h-[50px] bg-white p-2 text-sm rounded-md" name="time">
+    <option value=""  disabled hidden >
+    select a Time
+    </option>
+    <option value="morning">Morning (8am - 12pm)</option>
+    <option value="afternoon">Afternoon(12am - 4pm)</option>
+    <option value="evening">Evening (4pm - 8pm)</option>
+
+</select>
+
+
+               
             </div>
         </div>
     </div>
     <div className="flex justify-center my-[100px]">
-    <button className="bg-[#3A82A4] rounded-md py-3 px-6 w-full text-white">
-        Request Pickup
-    </button>
+    <button type="submit" className="bg-[#3A82A4] rounded-md py-3 px-6 w-full text-white">Request Pickup</button>
 </div>
 </div>
-
+</form>
         </div>
     </div>
 </section>  

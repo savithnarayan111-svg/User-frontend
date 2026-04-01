@@ -5,6 +5,8 @@ import MainLayout from './Layout/MainLayout'
 import Login from './Pages/Login'
 import Place_order from './Pages/Place_order'
 import Works from './Pages/Works'
+import Contact from './Pages/Contact'
+import Signup from './Pages/Signup'
 
 const App = () => {
   const router = createBrowserRouter([
@@ -16,10 +18,7 @@ const App = () => {
           index: true,
           element: <Home />,
         },
-        {
-          path: "login",
-          element: <Login />,
-        },
+
         {
           path: "place_order",  
           element: <Place_order />,
@@ -28,8 +27,21 @@ const App = () => {
           path:"works",
           element:<Works/>
         },
+        {
+          path:"contact",
+          element:<Contact/>
+        }
       ],
+      
     },
+            {
+          path: "login",
+          element: <Login />,
+        },
+      {
+          path: "signup",
+          element:<Signup/>,
+        },
   ])
 
   return <RouterProvider router={router} />

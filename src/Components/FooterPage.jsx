@@ -1,58 +1,61 @@
 import React from 'react'
 import "../styles/Home.css";
+import logo from "../assets/logo.png"
 
 const FooterPage = () => {
   return (
    <>
-   <footer className="footer">
+<footer className="bg-gray-100 text-gray-700 pt-10 pb-5">
 
-        <div className="footer-container">
+  <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-4 gap-8">
 
-          <div>
-            <h3>Comfort Plus</h3>
-            <p>
-              Professional laundry services at your doorstep. Fresh, reliable
-              and affordable care for your clothes.
-            </p>
-          </div>
+    <div>
+      <img src={logo} className="mb-4 w-32" />
+      <p className="text-sm leading-relaxed">Professional laundry services at your doorstep. Fresh, reliableand affordable care for your clothes.
+      </p>
+    </div>
 
-          <div>
-            <h3>Quick Links</h3>
-            <ul>
-              <li>Home</li>
-              <li>About Us</li>
-              <li>Services</li>
-              <li>Pricing</li>
-              <li>Contact</li>
-            </ul>
-          </div>
+    {/* Quick Links */}
+    <div>
+      <h3 className="font-bold text-lg mb-3">Quick Links</h3>
+      <ul className="space-y-2 text-sm">
+        <li>Home</li>
+        <li>About Us</li>
+        <li>Services</li>
+        <li>Pricing</li>
+        <li>Contact</li>
+      </ul>
+    </div>
 
-          <div>
-            <h3>Our Services</h3>
-            <ul>
-              <li>Wash & Fold</li>
-              <li>Dry Cleaning</li>
-              <li>Ironing Service</li>
-              <li>Alteration & Repair</li>
-              <li>Express Delivery</li>
-            </ul>
-          </div>
+    {/* Services */}
+    <div>
+      <h3 className="font-bold text-lg mb-3">Our Services</h3>
+      <ul className="space-y-2 text-sm">
+        <li>Wash & Fold</li>
+        <li>Dry Cleaning</li>
+        <li>Ironing Service</li>
+        <li>Alteration & Repair</li>
+        <li>Express Delivery</li>
+      </ul>
+    </div>
 
-          <div>
-            <h3>Contact Us</h3>
-            <p>123 245 Laundry Lane</p>
-            <p>(555) 123-4567</p>
-            <p>comfort@gmail.com</p>
-          </div>
+    {/* Contact */}
+    <div>
+      <h3 className="font-bold text-lg mb-3">Contact Us</h3>
+      <p className="text-sm">123 245 Laundry Lane, Clean city, ST 3445</p>
+      <p className="text-sm">(555) 123-4567</p>
+      <p className="text-sm">comfort@gmail.com</p>
+    </div>
 
-        </div>
+  </div>
 
-        <div className="footer-bottom">
-          <hr class="border-t border-gray-300 my-4"></hr>
-          <p>2025 Comfort plus. All rights reserved.</p>
-        </div>
+  {/* Bottom */}
+  <div className="max-w-6xl mx-auto px-6 mt-8">
+    <hr className="border-gray-300 mb-4" />
+    <p className="text-center text-sm">© 2025 Comfort Plus. All rights reserved.</p>
+  </div>
 
-      </footer>
+</footer>
 
    </>
   )

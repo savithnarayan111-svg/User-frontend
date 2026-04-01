@@ -7,14 +7,23 @@ import s3 from "../assets/s3.png"
 import s4 from "../assets/s4.png"
 import call from "../assets/call.png"
 import {services} from "../utils/comfort.js"
+import { IoShieldCheckmarkOutline } from "react-icons/io5";
+import { CiDeliveryTruck } from "react-icons/ci";
+import { BsLightning } from "react-icons/bs";
+import { Link } from 'react-router-dom'
+import { FaArrowRightLong } from "react-icons/fa6";
+
+
+
+
+
 
 
 
 const Home = () => {
-  return (
-    <div>
+return(
 
-
+  <div className=" mx-auto">
       <section className="hero">
 
         <div className="hero-text">
@@ -27,9 +36,33 @@ const Home = () => {
             We pick up, clean, and deliver so you can focus on what matters most.
           </p>
 
-          <div className="hero-buttons">
-            <button className="primary-btn">Schedule Pickup</button>
-            <button className="secondary-btn">View Services</button>
+
+
+{/* .primary-btn{
+  background:;
+  color:white;
+  border:none;
+  padding:12px 20px;
+  border-radius:25px;
+}
+
+.secondary-btn{
+  border:1px solid ;
+  padding:12px 20px;
+  border-radius:25px;
+  background:white;
+} */}
+
+
+{/* .hero-buttons{
+  margin-top:25px;
+  display:flex;
+  gap:15px;
+} */}
+
+          <div className="mt-15 space-x-8">
+          <Link to="place_order" className="inline-flex items-center gap-2 bg-[#3b82a8] rounded-[25px] text-white px-6 py-3 text-xl">Schedule Pickup<FaArrowRightLong /></Link>
+          <Link to="place_order" className=" rounded-[25px] border border-[#3b82a8] text-[#3b82a8] p-4 text-xl">View services</Link>
           </div>
         </div>
 
@@ -42,28 +75,32 @@ const Home = () => {
 
       <section className="features">
 
-        <h2>Why Comfort Plus?</h2>
+        <h2 className="font-bold text-[30px]"><span className="text-[#3A82A4]">Why </span><span className="text-black">Comfort Plus?</span></h2>
+        <p className="pb-10">We redefine laundry service with convenience and quality you can trust.</p>
 
         <div className="feature-grid">
 
           <div className="feature-card">
+           <CiDeliveryTruck className="h-5 w-5 mb-3"  />
             <h4>Doorstep Pickup & Delivery</h4>
-            <p>Convenient pickup and delivery from your home.</p>
+            <p>We come to you. Schedule a pickup from your home or office, and we'll deliver your fresh clothes right back.</p>
           </div>
 
           <div className="feature-card">
+            <BsLightning className="h-5 w-5 mb-3" />
             <h4>Express & Normal Service</h4>
-            <p>Choose between standard or express laundry service.</p>
+            <p>Need it fast? Our express service gets your laundry done in 24 hours. Or choose normal for standard rates.</p>
           </div>
 
           <div className="feature-card">
+            <IoShieldCheckmarkOutline className="h-5 w-5 mb-3" />
             <h4>Quality Fabric Care</h4>
-            <p>Your clothes are handled with premium care.</p>
+            <p>Your clothes are in safe hands. We use premium detergents and follow care labels for perfect results every time.</p>
           </div>
 
           <div className="feature-card">
             <h4>Transparent Pricing</h4>
-            <p>No hidden charges, clear and simple pricing.</p>
+            <p>No hidden fees or surprises. See exactly what you'll pay upfront with our simple, honest pricing structure.</p>
           </div>
 
         </div>
@@ -73,6 +110,8 @@ const Home = () => {
 {/* OUR SERVICES */}
 
 <div className="bg-[#F3F4F6] py-16">
+    <h1 className="text-center">Our Services</h1>
+  <p>Comprehensive care for your wardrobe.</p>
   <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
     {services.map((s) => (
       <div key={s.id} className="bg-[#E5E7EB] rounded-2xl  ">
