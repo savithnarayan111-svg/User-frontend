@@ -1,6 +1,7 @@
 import React from 'react'
 import "../styles/Home.css";
 import logo from "../assets/logo.png"
+import { Link } from 'react-router-dom';
 
 const FooterPage = () => {
   return (
@@ -16,16 +17,18 @@ const FooterPage = () => {
     </div>
 
     {/* Quick Links */}
-    <div>
-      <h3 className="font-bold text-lg mb-3">Quick Links</h3>
-      <ul className="space-y-2 text-sm">
-        <li>Home</li>
-        <li>About Us</li>
-        <li>Services</li>
-        <li>Pricing</li>
-        <li>Contact</li>
-      </ul>
-    </div>
+    
+ <div>
+  <h3 className="font-bold text-lg mb-3">Quick Links</h3>
+
+  <ul className="space-y-2 text-sm">
+    <li><Link to="/">Home</Link></li>
+    <li><Link to="/about">About Us</Link></li>
+    <li><Link to="/services">Services</Link></li>
+    <li><Link to="/pricing">Pricing</Link></li>
+    <li><Link to="/contact">Contact</Link></li>
+  </ul>
+</div>
 
     {/* Services */}
     <div>

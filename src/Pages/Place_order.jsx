@@ -1,26 +1,28 @@
 import React from 'react'
 import axios from 'axios'
-import api from '../api/api';
+import api from '../api/api.js';
 
 const Place_order = () => {
     const handleSubmit=async (e) => {
         e.preventDefault();
 
-        const formData= {
-            name:e.target.name.value,
-            phone:e.target.phone.value,
-            email:e.target.email.value,
-            street:e.target.street.value,
-            city:e.target.city.value,
-            zipcode:e.target.zipcode.value,
-            service:e.target.service.value,
-            date:e.target.date.value,
-            time:e.target.time.value,
-        };
+const formData = {
+  name: e.target.name.value,
+  phone: e.target.phone.value,
+  email: e.target.email.value,
+  street: e.target.street.value,
+  city: e.target.city.value,
+  zipcode: e.target.zipcode.value,
+  service: e.target.service.value,
+  size: e.target.size.value,
+  date: e.target.date.value,
+  time: e.target.time.value,
+};
 try {
     const res =await api.post("user/place_order/",formData);
     console.log(res.data);
     alert("Order Confirmed")
+    
 }
 catch(error){
     alert("failed")
@@ -37,6 +39,7 @@ catch(error){
         <div className='bg-[#DEEDF4]'>
 
 {/* #CONTACT INFORMATION */}
+
 <form onSubmit={handleSubmit}>
 <div className="px-[50px] py-5">
     <h1 className="text-lg pb-5 font-semibold">Contact Information</h1>
@@ -44,7 +47,7 @@ catch(error){
         <div className="flex gap-4">    
             <div className="flex-1">
                 <h3 className="pb-1">Full Name</h3>
-                <input  type="text" placeholder="Enter Full Name" className="w-full h-[50px] bg-white p-2 text-sm rounded-md" name="name"/>
+                <input  type="text" placeholder="Enter Full Name" className="w-full h-[50px] bg-white p-2 text-sm rounded-md" name="name" required/>
             </div>
             <div className="flex-1">
                 <h3 className="pb-1">Phone Number</h3>
@@ -93,55 +96,36 @@ catch(error){
         <div>
     <h3 className="pb-1">Select Service</h3>
 <select defaultValue="" className="w-full h-[50px] bg-white p-2 text-sm rounded-md" name="service">
-    <option value=""  disabled  hidden >
-    select a service..
-    </option>
+    <option value=""  disabled  hidden >select a service..</option>
     <option value="wash">Wash & Fold</option>
-    <option value="dey">Dry Cleaning</option>
+    <option value="dry">Dry Cleaning</option>
     <option value="iron">Ironing Only</option>
     <option value="repair">Repair & Alterations</option>
 
 </select>
 
-
         </div>
-
-        
-
-
-
-
-<h3 className="pb-2">Select Size</h3>
+<h3 className="font-bold">Select Size</h3>
 <div className='flex space-x-9'>
-<label className="flex items-center gap-2 font-bold">
-  <input type="radio" name="size" value="small" />
-  Small
-</label>
+<label className="flex items-center gap-2 ">
+  <input type="radio" name="size" value="small" />Small</label>
 
-<label className="flex items-center gap-2 font-bold">
-  <input type="radio" name="size" value="large" />
-  Large
-</label>
+<label className="flex items-center gap-2 ">
+  <input type="radio" name="size" value="large" />Large</label>
+<label className="flex items-center gap-2 ">
+  <input type="radio" name="size" value="others" />Others</label>
 </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<h3 className="font-bold">Service Type</h3>
+<div className='flex space-x-9'>
+<label className="flex items-center gap-2 ">
+        <input type="radio" name="service_type" value="normal" />Normal</label>
+<label className="flex items-center gap-2 ">
+       <input type="radio" name="service_type" value="express" />Express</label>
+</div>
 
         <div className="flex gap-4">
-            <div className="flex-1">
-               
+            <div className="flex-1">         
             <h3 className="pb-1">Select Date:</h3>
                 <input type="date" className="w-full h-[50px] bg-white p-2 text-sm rounded-md" name="date"/>
             </div>
@@ -156,9 +140,7 @@ catch(error){
     <option value="evening">Evening (4pm - 8pm)</option>
 
 </select>
-
-
-               
+          
             </div>
         </div>
     </div>
