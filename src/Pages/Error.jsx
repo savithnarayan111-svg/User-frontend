@@ -2,8 +2,7 @@ import React from 'react'
 
 const Error = () => {
   return (
-    <>
-    <p>404 !Not found</p></>
+    <div>Error!</div>
   )
 }
 

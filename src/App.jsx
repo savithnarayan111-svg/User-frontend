@@ -4,7 +4,7 @@ import Home from './Pages/Homepage'
 import MainLayout from './Layout/MainLayout'
 import Login from './Pages/Login'
 import Place_order from './Pages/Place_order'
-import Works from './Pages/Works'
+// import Works from './Pages/Works'
 import Contact from './Pages/Contact'
 import Signup from './Pages/Signup'
 import Services from './Pages/Services'
@@ -27,10 +27,10 @@ const App = () => {
           path: "place_order",  
           element: <Place_order />,
         },
-        {
-          path:"works",
-          element:<Works/>
-        },
+        // {
+        //   path:"works",
+        //   element:<Works/>
+        // },
         {
           path:"about",
           element:<About/>
