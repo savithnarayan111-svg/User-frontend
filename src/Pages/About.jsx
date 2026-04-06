@@ -39,7 +39,8 @@ const About = () => {
             delivery, and a premium experience for every customer.
           </p>
         </div>
-
+      
+{/* About page  */}
         <div className="grid grid-cols-2 gap-[25px]">
 
           <div className="bg-[#7ea7b9] rounded-xl py-[25px] text-center">
