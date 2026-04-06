@@ -1,6 +1,6 @@
 import React from 'react'
 import axios from 'axios'
-import api from '../api/api.js';
+import api from '../api/api'
 
 const Place_order = () => {
     const handleSubmit=async (e) => {

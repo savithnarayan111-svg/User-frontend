@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 const FooterPage = () => {
   return (
    <>
-<footer className="bg-gray-100 text-gray-700 pt-10 pb-5">
+<footer className="bg-[#DEEDF4] text-gray-700 pt-10 pb-5">
 
   <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-4 gap-8">
 

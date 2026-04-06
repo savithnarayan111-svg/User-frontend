@@ -7,12 +7,16 @@ import Place_order from './Pages/Place_order'
 import Works from './Pages/Works'
 import Contact from './Pages/Contact'
 import Signup from './Pages/Signup'
+import Services from './Pages/Services'
+import Error from "./Pages/Error"
+import About from './Pages/About'
 
 const App = () => {
   const router = createBrowserRouter([
     {
       path: "/",
       element: <MainLayout />,
+      errorElement: <Error/>,  
       children: [
         {
           index: true,
@@ -28,9 +32,17 @@ const App = () => {
           element:<Works/>
         },
         {
+          path:"about",
+          element:<About/>
+        },
+        {
           path:"contact",
           element:<Contact/>
-        }
+        },
+        {
+          path:"view_services",
+          element:<Services/>
+        },
       ],
       
     },
