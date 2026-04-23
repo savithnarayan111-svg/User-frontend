@@ -1,26 +1,22 @@
 import React from "react";
 import "../styles/Home.css";
 import home from "../assets/home.png"
-import s1 from "../assets/s1.png"
-import s2 from "../assets/s2.png"
 import s3 from "../assets/s3.png"
-import s4 from "../assets/s4.png"
 import call from "../assets/call.png"
+import satisfaction from "../assets/satisfaction.png"
+import quality from "../assets/quality.png"
 import {services} from "../utils/comfort.js"
 import { IoShieldCheckmarkOutline } from "react-icons/io5";
 import { CiDeliveryTruck } from "react-icons/ci";
 import { BsLightning } from "react-icons/bs";
 import { Link } from 'react-router-dom'
-import { FaArrowRightLong } from "react-icons/fa6";
-
-
-
-
-
-
+import { FaArrowRightLong } from "react-icons/fa6"
+import { useNavigate } from "react-router-dom";
+import { CiClock2 } from "react-icons/ci";
 
 
 const Home = () => {
+  const navigate = useNavigate();
 return(
 
   <div className=" mx-auto">
@@ -31,44 +27,59 @@ return(
             Professional <span>Laundry Services</span> at Your Doorstep
           </h1>
 
-          <p>
+          <p className="text-[18px]">
             Experience fast, reliable, and affordable laundry care.
             We pick up, clean, and deliver so you can focus on what matters most.
           </p>
+           
+<div className="mt-16 flex gap-8">
 
+  <button
+    onClick={() => navigate("/place_order")}
+    className="inline-flex items-center gap-2 bg-[#3b82a8] rounded-[25px] text-white px-6 py-3 text-xl transition-all duration-300 hover:bg-[#2f6f8d] hover:scale-105"
+  >
+    Schedule Pickup
+    <FaArrowRightLong />
+  </button>
 
+  <button
+    onClick={() => navigate("/view_services")}
+    className="inline-flex items-center gap-2 border border-[#3b82a8] text-[#3b82a8] rounded-[25px] px-6 py-3 text-xl transition-all duration-300 hover:bg-[#3b82a8] hover:text-white hover:scale-105"
+  >
+    View Services
+    <FaArrowRightLong />
+  </button>
+</div>
+</div>
 
-{/* .primary-btn{
-  background:;
-  color:white;
-  border:none;
-  padding:12px 20px;
-  border-radius:25px;
-}
+<div>
+  <img src={home} />
 
-.secondary-btn{
-  border:1px solid ;
-  padding:12px 20px;
-  border-radius:25px;
-  background:white;
-} */}
+  <div className="flex justify-center space-x-10 mt-4">
 
-
-{/* .hero-buttons{
-  margin-top:25px;
-  display:flex;
-  gap:15px;
-} */}
-
-          <div className="mt-15 space-x-8">
-          <Link to="place_order" className="inline-flex items-center gap-2 bg-[#3b82a8] rounded-[25px] text-white px-6 py-3 text-xl">Schedule Pickup<FaArrowRightLong /></Link>
-          <Link to="place_order" className=" rounded-[25px] border border-[#3b82a8] text-[#3b82a8] p-4 text-xl">View services</Link>
-          </div>
-        </div>
-
-        <div className="hero-image">
-          <img src={home}/>
-        </div>
+    {/* Item 1 */}
+    <div className="flex items-center space-x-2">
+      <div className="bg-[#D2D5E873] rounded-full p-2 flex items-center justify-center">
+        <IoShieldCheckmarkOutline className="text-black h-4 w-4" />
+      </div>
+      <p>Quality Care</p>
+    </div>
+    {/* Item 2 */}
+    <div className="flex items-center space-x-2">
+      <div className="bg-[#D2D5E873] rounded-full p-2 flex items-center justify-center">
+        <CiDeliveryTruck className="text-black h-4 w-4" />
+      </div>
+      <p>Fast Delivery</p>
+    </div>
+    {/* Item 3 */}
+    <div className="flex items-center space-x-2">
+      <div className="bg-[#D2D5E873] rounded-full p-2 flex items-center justify-center">
+        <CiClock2 className="text-black h-4 w-4" />
+      </div>
+      <p>24h Express</p>
+    </div>
+  </div>
+</div>
 
       </section>
 
@@ -109,16 +120,16 @@ return(
 
 {/* OUR SERVICES */}
 
-<div className="bg-[#F3F4F6] py-16">
-    <h1 className="text-center">Our Services</h1>
-  <p>Comprehensive care for your wardrobe.</p>
-  <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+<div className="bg-[#F3F4F6] py-16 mx-15">
+      <h2 className="font-bold text-[30px]"><span className="text-[#3A82A4] py-5">Our </span><span className="text-black">Services</span></h2>
+  <p className="pb-15">Comprehensive care for your wardrobe.</p>
+  <div className="max-w-8xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-15">
     {services.map((s) => (
       <div key={s.id} className="bg-[#E5E7EB] rounded-2xl  ">
-        <img src={s3} className="w-full h-48 object-cover rounded-t-2xl"/>
+        <img src={s.image} className="w-full h-48 object-cover rounded-t-2xl"/>
         <div className="p-5">
-          <h4 className="font-semibold text-lg mb-2">{s.title}</h4>
-          <p className="text-sm text-gray-700 leading-relaxed">{s.description}</p>
+          <h4 className="font-semibold text-xl mb-2">{s.title}</h4>
+          <p className="text-lg text-gray-700 leading-relaxed">{s.description}</p>
         </div>
       </div>
     ))}
@@ -137,108 +148,124 @@ return(
   <div className="absolute top-5 left-1/8 right-1/8  h-[2px] bg-gray-300 z-0"></div>
 
   <div className="flex flex-col items-center relative z-10">
-    <div className="w-10 h-10 flex items-center justify-center rounded-full  text-[#3A82A4] bg-[#BACCD4] font-bold ">01
+    <div className="w-10 h-10 flex items-center justify-center rounded-full  text-[#3A82A4] bg-[#BACCD4] font-bold
+    transition-transform duration-300 hover:scale-110 ">01
     </div>
     <h4 className="mt-3 font-semibold">Schedule Pickup</h4>
     <p className="text-sm text-gray-500 text-center">Book a slot via website or app.</p>
   </div>
 
   <div className="flex flex-col items-center relative z-10">
-    <div className="w-10 h-10 flex items-center justify-center rounded-full  text-[#3A82A4] bg-[#BACCD4] font-bold">02
+<div className="w-10 h-10 flex items-center justify-center rounded-full 
+text-[#3A82A4] bg-[#BACCD4] font-bold 
+transition-transform duration-300 hover:scale-110"> 02
     </div>
     <h4 className="mt-3 font-semibold">We Clean</h4>
     <p className="text-sm text-gray-500 text-center">Expert washing, drying and folding.</p>
   </div>
   <div className="flex flex-col items-center relative z-10">
-    <div className="w-10 h-10 flex items-center justify-center rounded-full  text-[#3A82A4] bg-[#BACCD4] font-bold">03
+    <div className="w-10 h-10 flex items-center justify-center rounded-full  text-[#3A82A4] bg-[#BACCD4] font-bold
+    transition-transform duration-300 hover:scale-110">03
     </div>
     <h4 className="mt-3 font-semibold">We Deliver</h4>
     <p className="text-sm text-gray-500 text-center"> Fresh clothes delivered to your door.</p>
   </div>
 </div>
 </div>
+      <div className="flex bg-[#BACCD4] p-15 justify-between">
+        <div>
+          <h2 className="text-[35px] font-bold"> <span className="text-[#61D2A4] ">Trusted </span>by Thousands <br /> of Happy Customers</h2>
+          <p className="pt-3 pb-6">Don't just take our word for it. Here's what our customers have to say.</p>
+<div className="space-y-5">
 
+  {/* Card 1 */}
 
+<div className="bg-[#86BBD3] rounded-[10px] w-[544px] h-[127px] p-5 flex items-center gap-4 border border-transparent hover:border-3 hover:border-[#3A82A4] transition-border duration-300">
 
+    <img src={satisfaction} alt="" className="w-12 h-12" />
 
-      <div>
+    <div>
+      <h4 className="text-[20px] text-white">Satisfaction Guaranteed</h4>
+      <span className="text-white">
+        If you're not happy with our service, we'll re-clean your <br /> items for free.
+      </span>
+    </div>
 
-      <section className="trusted-section">
+  </div>
 
-        <div className="trusted-left">
-          <h2>Trusted by Thousands of Happy Customers</h2>
-          <p>
-            Don’t just take our word for it. Here's what our customers have to say.
-          </p>
+  {/* Card 2 */}
+<div className="bg-[#86BBD3] rounded-[10px] w-[544px] h-[127px] p-5 flex items-center gap-4 border border-transparent hover:border-3 hover:border-[#3A82A4] transition-border duration-300">
+    
+    <img src={quality} alt="" className="w-12 h-12 " />
 
-          <div className="trusted-card">
-            <h4>Satisfaction Guaranteed</h4>
-            <span>
-              If you're not happy with our service, we'll re-clean your items for free.
-            </span>
-          </div>
+    <div>
+      <h4 className="text-[20px] text-white">Top Rated Quality</h4>
+      <span className="text-white">4.9/5 stars from over 2,000 reviews.</span>
+    </div>
 
-          <div className="trusted-card active">
-            <h4>Top Rated Quality</h4>
-            <span>4.9/5 stars from over 2,000 reviews.</span>
-          </div>
+  </div>
+
+</div>
         </div>
 
-        <div className="review-card">
-          <div className="review-stars">★★★★★</div>
+{/* review  */}
 
-          <p className="review-text">
+        <div className="w-[600px] h-[367px] bg-white rounded-[20px] px-15 pt-9">
+          <div className="text-yellow-500 text-[50px]">★★★★★</div>
+
+          <p className="text-[20px] pb-9">
             Comfort Plus has been a game-changer for my busy schedule. The quality
             is exceptional and the convenience is unbeatable.
           </p>
-
-          <div className="review-user">
+          <div className="">
             <img
               src="https://i.pravatar.cc/40"
               alt="user"
             />
             <div>
-              <strong>Sarah Jenkins</strong>
-              <p>Regular customer</p>
+              <p className="font-bold text-[26px]">Sarah jenkins</p>
+              <p className="text-gray-500">Regular customer</p>
             </div>
           </div>
         </div>
 
-      </section>
+    
+</div>
 
+{/* FAQ  */}
 
-      <section className="faq-section">
+      <div>
 
-        <h2>
-          FAQ <span>(Frequently Asked Questions)</span>
+        <h2 >
+          FAQ <span className="text-[#3A82A4]">(Frequently Asked Questions)</span>
         </h2>
 
-        <div className="faq-item">
+        <div>
           <p>1. What laundry services do you offer?</p>
-          <span className="faq-plus">+</span>
+          <span>+</span>
         </div>
 
-        <div className="faq-item">
+        <div className="">
           <p>2. What laundry services do you offer?</p>
-          <span className="faq-plus">+</span>
+          <span className="">+</span>
         </div>
 
-        <div className="faq-item">
+        <div className="">
           <p>3. What laundry services do you offer?</p>
-          <span className="faq-plus">+</span>
+          <span className="">+</span>
         </div>
 
-        <div className="faq-item">
+        <div className="">
           <p>4. What laundry services do you offer?</p>
-          <span className="faq-plus">+</span>
+          <span className="">+</span>
         </div>
 
-        <div className="faq-item">
+        <div className="">
           <p>5. What laundry services do you offer?</p>
-          <span className="faq-plus">+</span>
+          <span className="">+</span>
         </div>
-
-      </section>
+ </div>
+      
 
 <div className="text-center py-20">
         <h2 className="text-[35px]">Ready for Fresh, Clean Clothes?</h2>
@@ -246,13 +273,14 @@ return(
         <p className="text-[#006A55] pt-3">Schedule your first pickup today and experience the convenience of <br />professional laundry care delivered to your door.
         </p>
 <div className="pt-5 flex gap-10 justify-center">
-  <button className="bg-[#8AB3C6] px-10 py-2 text-white rounded-md">Schedule Your Pickup</button>
+ <Link to="/place_order"> <button className="bg-[#8AB3C6] px-10 py-2 text-white rounded-md">Schedule Your Pickup</button> </Link>
 <button className="px-10 py-2 text-[#3A82A4] rounded-md border border-[#3A82A4] flex items-center gap-2">
   <img src={call}/>Call Us Now</button>
 </div>
 </div>   
     </div>
-    </div>
+   
+   
   );
 };
 

@@ -18,6 +18,7 @@ const formData = {
   date: e.target.date.value,
   time: e.target.time.value,
 };
+
 try {
     const res =await api.post("user/place_order/",formData);
     console.log(res.data);
@@ -144,9 +145,14 @@ catch(error){
             </div>
         </div>
     </div>
-    <div className="flex justify-center my-[100px]">
-    <button type="submit" className="bg-[#3A82A4] rounded-md py-3 px-6 w-full text-white">Request Pickup</button>
-</div>
+
+    {/* ✅ FIXED HERE (only change) */}
+    <div className="flex justify-center mt-10">
+        <button type="submit" className="bg-[#3A82A4] rounded-md py-3 px-6 w-full text-white">
+          Request Pickup
+        </button>
+    </div>
+
 </div>
 </form>
         </div>
@@ -155,4 +161,4 @@ catch(error){
 )
 }
 
-export default Place_order
+export default Place_order;

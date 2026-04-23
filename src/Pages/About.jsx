@@ -15,25 +15,25 @@ const About = () => {
           <h1 className="text-[30px] font-semibold text-gray-800">
             About Comfort Plus
           </h1>
-          <p className="text-gray-600">
+          <p className="text-white">
             We are revolutionizing laundry day with technology, quality, and care.
           </p>
         </div>
       </div>
 
       {/* About Section */}
-      <div className="max-w-[1100px] mx-auto py-[60px] grid grid-cols-2 gap-[40px]">
+      <div className=" mx-20 py-[60px] grid grid-cols-2 gap-[40px]">
 
-        <div>
-          <p className="mb-6">
-            <span className="font-semibold leading-loosed">COMFORT PLUS</span> is India’s leading tech-driven laundry
+        <div className='mt-5'>
+          <p className="mb-6 text-[20px]">
+            <span className="font-semibold leading-loosed text-[20px]">COMFORT PLUS</span>      is India’s leading tech-driven laundry
             and dry-clean franchise brand, redefining how India does laundry.
             We provide doorstep pickup & delivery, eco-friendly cleaning,
             and steam-press ironing — all powered by automation, AI-tracking,
             and expert fabric-care specialists.
           </p>
 
-          <p>
+          <p className='text-[20px]'>
             With modern machines, eco-conscious detergents, and real-time
             order tracking, Laundrywala ensures spotless results, on-time
             delivery, and a premium experience for every customer.
@@ -67,44 +67,47 @@ const About = () => {
       </div>
 
       {/* Mission Section */}
-      <div className="max-w-[1100px] mx-auto pb-[70px]">
 
-        <h2 className="text-center text-[26px] font-semibold mb-[40px]">
-          Our Mission & Values
-        </h2>
+<div className="mx-20 pb-[70px]">
 
-        <div className="grid grid-cols-3 gap-[35px]">
+  <h2 className="text-center text-[35px] font-semibold pb-[60px] pt-[80px]">
+    Our Mission & Values
+  </h2>
 
-          <div className="bg-white rounded-xl shadow-md p-[30px] text-center">
-            <img src={about1} alt="" className="mx-auto mb-4 w-[45px]" />
-            <h3 className="font-semibold text-[18px] mb-3">Our Mission</h3>
-            <p>
-              To provide the most convenient, reliable, and high-quality laundry
-              service, freeing our customers to focus on what matters most.
-            </p>
-          </div>
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-20">
 
-          <div className="bg-white rounded-xl shadow-md p-[30px] text-center">
-            <img src={about2} alt="" className="mx-auto mb-4 w-[45px]" />
-            <h3 className="font-semibold text-[18px] mb-3">Customer First</h3>
-            <p>
-              We treat every garment with care as if it were our own.
-              Your satisfaction is our priority.
-            </p>
-          </div>
+    <div className="bg-white rounded-xl shadow-md px-11 py-8 text-center h-[396px]">
+      <img src={about1} alt="" className="mx-auto mb-4 w-[45px]" />
+      <h3 className="font-semibold text-[25px] pt-4 pb-10">Our Mission</h3>
+      <p className="text-[20px] leading-relaxed text-left">
+        To provide the most convenient, reliable, and high-quality laundry
+        service, freeing our customers to focus on what matters most to them.
+      </p>
+    </div>
 
-          <div className="bg-white rounded-xl shadow-md p-[30px] text-center">
-            <img src={about3} alt="" className="mx-auto mb-4 w-[45px]" />
-            <h3 className="font-semibold text-[18px] mb-3">Community</h3>
-            <p>
-              We are proud to be part of the local community,
-              creating jobs and supporting local initiatives.
-            </p>
-          </div>
+    <div className="bg-white rounded-xl shadow-md px-11 py-8 text-center h-[396px]">
+      <img src={about2} alt="" className="mx-auto mb-4 w-[45px]" />
+      <h3 className="font-semibold text-[25px] pt-4 pb-10">Customer First</h3>
+      <p className="text-[20px] leading-relaxed text-left">
+        We treat every garment with care as if it were our own.
+        Your satisfaction is our top priority, and we go the extra
+        mile to ensure it.
+      </p>
+    </div>
 
-        </div>
+    <div className="bg-white rounded-xl shadow-md px-11 py-8 text-center h-[396px]">
+      <img src={about3} alt="" className="mx-auto mb-4 w-[45px]" />
+      <h3 className="font-semibold text-[25px] pt-4 pb-10">Community</h3>
+      <p className="text-[19px]  text-left leading-relaxed">
+        We are proud to be part of the local community, creating jobs
+        and supporting local initiatives while keeping our neighborhood
+        looking sharp.
+      </p>
+    </div>
 
-      </div>
+  </div>
+
+</div>
 
     </div>
   )
