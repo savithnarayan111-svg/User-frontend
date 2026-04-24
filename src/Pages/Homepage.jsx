@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import "../styles/Home.css";
 import home from "../assets/home.png"
 import s3 from "../assets/s3.png"
@@ -14,8 +14,25 @@ import { FaArrowRightLong } from "react-icons/fa6"
 import { useNavigate } from "react-router-dom";
 import { CiClock2 } from "react-icons/ci";
 
-
 const Home = () => {
+    const [openIndexes, setOpenIndexes] = useState([]);
+
+const toggle = (index) => {
+  if (openIndexes.includes(index)) {
+    // close if already open
+    setOpenIndexes(openIndexes.filter((i) => i !== index));
+  } else {
+    // open without closing others
+    setOpenIndexes([...openIndexes, index]);
+  }
+};
+  const data = [
+    { q: "1. What laundry services do you offer?", a: "We provide wash & Fold,Dry Cleaning,Steam Ironing, and Repair & Alterations services for everyday and premium garments." },
+    { q: "2. What laundry services do you offer?", a: "We provide wash & Fold,Dry Cleaning,Steam Ironing, and Repair & Alterations services for everyday and premium garments." },
+    { q: "3. What laundry services do you offer?", a: "We provide wash & Fold,Dry Cleaning,Steam Ironing, and Repair & Alterations services for everyday and premium garments." },
+    { q: "4. What laundry services do you offer?", a: "We provide wash & Fold,Dry Cleaning,Steam Ironing, and Repair & Alterations services for everyday and premium garments." },
+    { q: "5. What laundry services do you offer?", a: "We provide wash & Fold,Dry Cleaning,Steam Ironing, and Repair & Alterations services for everyday and premium garments." }
+  ];
   const navigate = useNavigate();
 return(
 
@@ -234,36 +251,45 @@ transition-transform duration-300 hover:scale-110"> 02
 
 {/* FAQ  */}
 
-      <div>
+      <div className="">
 
-        <h2 >
-          FAQ <span className="text-[#3A82A4]">(Frequently Asked Questions)</span>
-        </h2>
+<h2 className="text-[35px] py-10 ml-10 font-bold  items-center gap-3">
+  FAQ
+  <span className="text-[#3A82A4] font-normal text-[35px] pl-5">
+    (Frequently Asked Questions)
+  </span>
+</h2>
+ <div className="grid gap-3 mx-30 ">
 
-        <div>
-          <p>1. What laundry services do you offer?</p>
-          <span>+</span>
+      {data.map((item, index) => (
+        <div key={index} className=" p-3 rounded cursor-pointer">
+
+          {/* Question */}
+          <div
+            onClick={() => toggle(index)}
+            className="flex justify-between items-center"
+          >
+            <p className="text-[20px]">{item.q}</p>
+            <span>
+              {openIndexes.includes(index)? " +" : "+"}
+            </span>
+          </div>
+
+          {/* Answer */}
+<div
+  className={`overflow-hidden transition-all duration-300 ease-in-out ${
+    openIndexes.includes(index)
+      ? "max-h-40 opacity-100 mt-2"
+      : "max-h-0 opacity-0"
+  }`}
+>
+  <p className="text-black text-[20px]">{item.a}</p>
+</div>
+
         </div>
+      ))}
 
-        <div className="">
-          <p>2. What laundry services do you offer?</p>
-          <span className="">+</span>
-        </div>
-
-        <div className="">
-          <p>3. What laundry services do you offer?</p>
-          <span className="">+</span>
-        </div>
-
-        <div className="">
-          <p>4. What laundry services do you offer?</p>
-          <span className="">+</span>
-        </div>
-
-        <div className="">
-          <p>5. What laundry services do you offer?</p>
-          <span className="">+</span>
-        </div>
+    </div>
  </div>
       
 
