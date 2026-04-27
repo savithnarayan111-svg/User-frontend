@@ -4,6 +4,15 @@ import { CiCircleAlert } from "react-icons/ci";
 
 
 const Pricing = () => {
+const prices = [
+  { id: 1, item: "Shirt", iron: "$3.50", dry: "$7.50" },
+  { id: 2, item: "Pants", iron: "$4.00", dry: "$8.00" },
+  { id: 3, item: "T-shirt", iron: "$2.50", dry: "$6.00" },
+  { id: 4, item: "Jacket", iron: "$5.00", dry: "$10.00" },
+  { id: 5, item: "Bedsheet", iron: "$6.00", dry: "$12.00" },
+  { id: 6, item: "Curtains", iron: "$7.00", dry: "$14.00" },
+  { id: 7, item: "Blanket", iron: "$8.00", dry: "$16.00" }
+];
 const [tab, setTab] = useState("wash");
 
   return (
@@ -112,21 +121,30 @@ const [tab, setTab] = useState("wash");
 ) : (
   <>
     <div className="bg-white border-2 border-[#006A55] rounded-xl overflow-hidden shadow-sm w-[1200px] h-[750px] mx-auto">
-    <h1 className="p-9 text-[25px] font-bold">Dry Cleaning & Ironing</h1>
-  <div className="mx-25">
-    <ul className="flex flex-row justify-between">
-      <li className="font-bold">Item</li>
-      <li className="font-bold">Iron Only</li>
-      <li className="font-bold">Dry Clean / Wash & Iron</li>
-    </ul>
-<hr className="border-t border-gray-300 my-6" />
+    <h1 className="py-15 px-9 text-[25px] font-bold">Dry Cleaning & Ironing</h1>
+<div className="mx-25">
 
-    <ul className="flex flex-row justify-between">
-      <li className="font-bold">Item</li>
-      <li className="font-bold">Iron Only</li>
-      <li className="font-bold">Dry Clean / Wash & Iron</li>
-    </ul>
-  </div>
+  {/* HEADER */}
+  <ul className="flex justify-between font-bold">
+    <li>Item</li>
+    <li>Iron Only</li>
+    <li>Dry Clean / Wash & Iron</li>
+  </ul>
+
+  <hr className="border-t border-gray-300 my-4" />
+
+  {/* DATA */}
+  {prices.map((p) => (
+    <div>
+      <ul className="flex justify-between items-left space-y-6">
+        <li>{p.item}</li>
+        <li>{p.iron}</li>
+        <li>{p.dry}</li>
+      </ul>
+    </div>
+  ))}
+
+</div>
     </div>
   </>
 )}    
