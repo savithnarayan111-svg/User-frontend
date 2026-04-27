@@ -16,6 +16,7 @@ import Change_password from './Pages/Profile/Change_password'
 import Order_History from './Pages/Profile/Order_History'
 import Track_Order from './Pages/Track_Order'
 import Works from './Pages/Works'
+import Pricing from './Pages/Pricing'
 // import Logout from './Pages/Logout'
 
 const App = () => {
@@ -39,6 +40,10 @@ const App = () => {
         {
           path:"how_it_works",
           element:<Works/>
+        },
+        {
+          path:"pricing",
+          element:<Pricing/>
         },
         {
           path: "about",
