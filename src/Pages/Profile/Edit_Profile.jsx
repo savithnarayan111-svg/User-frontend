@@ -79,9 +79,6 @@ const handleSave = (e) => {
         <div className="grid grid-cols-2 gap-6 mb-6">
           <div>
             <label>First Name</label>
-
-
-
   <input
   type="text"
   name="first_name"

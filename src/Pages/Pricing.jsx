@@ -117,7 +117,6 @@ const [tab, setTab] = useState("wash");
 
   // MIDDLE CARD CHANGES 
 
-  
 ) : (
   <>
     <div className="bg-white border-2 border-[#006A55] rounded-xl overflow-hidden shadow-sm w-[1200px] h-[750px] mx-auto">

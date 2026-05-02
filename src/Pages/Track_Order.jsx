@@ -223,9 +223,6 @@ const pendingDot = {
 </Timeline>
       </div>
 
-
-
-
       {/* Tracking Info */}
       <div className="w-full max-w-[878px] bg-white rounded-md shadow-xl my-9 px-12 py-8">
         <h1 className="font-bold text-[20px] mb-2">Tracking Information</h1>
@@ -285,8 +282,8 @@ const pendingDot = {
   {/* Buttons */}
 
   <div className="flex justify-center gap-6 py-6">
-    <button className="rounded-[5px]  border-2 border-[#3A82A4] py-2 px-4 text-gray-600">Contact support</button>
-    <button className="rounded-[5px]  border-2 border-[#3A82A4] py-2 px-4 text-gray-600">View order details</button>
+    <button className="rounded-[5px]  border-2 border-[#3A82A4] py-2 px-4 text-gray-600 hover:bg-[#3A82A4] hover:text-white">Contact support</button>
+    <button className="rounded-[5px]  border-2 border-[#3A82A4] py-2 px-4 text-gray-600 hover:bg-[#3A82A4] hover:text-white">View order details</button>
   </div>
 </div>
     </div>

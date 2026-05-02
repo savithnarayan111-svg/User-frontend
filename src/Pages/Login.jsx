@@ -1,18 +1,17 @@
 import React, { useState } from "react";
 import "../styles/Login.css";
-import { useNavigate } from "react-router-dom";
+import { useNavigate,useLocation } from "react-router-dom";
 import api from "../api/api";
 import { Link } from "react-router-dom";
 
 const Login = () => {
-
   const navigate = useNavigate();
+  const location = useLocation(); // ✅ here
 
   const [formData, setFormData] = useState({
-    mail: "",
-    pass: ""
+    email: "",
+    password: ""
   });
-
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -20,24 +19,25 @@ const Login = () => {
     });
   };
 
-  const handleLogin = (e) => {
-    e.preventDefault();
+const handleLogin = (e) => {
+  e.preventDefault();
 
-    api.post("user/login/", formData)
-      .then((res) => {
+  const from = location.state?.from?.pathname || "/";
 
-        localStorage.setItem("access", res.data.access);
-        localStorage.setItem("refresh", res.data.refresh);
+  api.post("user/login/", formData)
+    .then((res) => {
+      localStorage.setItem("access", res.data.access);
+      localStorage.setItem("refresh", res.data.refresh);
 
-        console.log("Login success");
-        navigate("/");
+      console.log("Login success");
 
-      })
-      .catch((err) => {
-        console.log(err);
-        alert("Invalid login credentials");
-      });
-  };
+      navigate(from); // ✅ redirect properly
+    })
+    .catch((err) => {
+      console.log(err);
+      alert("Invalid login credentials");
+    });
+};
 
   return (
     <div className="login-container">
@@ -51,19 +51,19 @@ const Login = () => {
 
           <input
             type="text"
-            name="mail"
+            name="email"
             placeholder="Email"
             className="input-field"
-            value={formData.mail}
+            value={formData.email}
             onChange={handleChange}
           />
 
           <input
             type="password"
-            name="pass"
+            name="password"
             placeholder="Enter password"
             className="input-field"
-            value={formData.pass}
+            value={formData.password}
             onChange={handleChange}
           />
 
@@ -71,7 +71,7 @@ const Login = () => {
             <label>
               <input type="checkbox" /> Remember me
             </label>
-            <a href="#">Forgot password?</a>
+          <Link to="/forgot-password">Forgot password?</Link>
           </div>
 
           {/* ✅ submit button */}
@@ -88,7 +88,7 @@ const Login = () => {
         </div>
 
         <p className="signup">
-          Don't have an account? <Link to="signup">Register now</Link>
+          Don't have an account? <Link to="/signup">Register now</Link>
         </p>
 
       </div>

@@ -1,14 +1,16 @@
 import React from 'react'
 import FooterPage from '../Components/FooterPage'
 import { Outlet } from "react-router-dom";
-import NavbarPage from '../Components/Navbar'
+import ScrollToTop from '../Pages/ScrollToTop'
+import NavbarPage from '../Components/Navbar';
 
 const MainLayout = () => {
   return (
     <>
-    <NavbarPage/>
-    <Outlet/>
-    <FooterPage/>
+      <ScrollToTop />
+      <NavbarPage/>
+      <Outlet/>
+      <FooterPage/>
     </>
   )
 }

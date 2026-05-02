@@ -47,28 +47,23 @@ const NavbarPage = () => {
 {/* Right */}
 <div className="flex-1 flex justify-end items-center gap-4">
   <Link to="/place_order">
-    <button className="border border-[#3A82A4] bg-white px-5 py-2 rounded-lg transition-[padding] duration-300 hover:scale-105">
+    <button className="border border-[#3A82A4] bg-white px-5 py-2 rounded-lg transition-[padding] duration-300 hover:scale-105 hover:bg-[#3A82A4] hover:text-white">
       Schedule Pickup
     </button>
   </Link>
 
-  {isLoggedIn ? (
-    <Link to="/profile/edit_profile">
-      <CgProfile className="bg-[#3A82A4] rounded-full text-[35px] text-white p-1 cursor-pointer" />
-    </Link>
-  ) : (
-    <Link to="/login">
-{
-  isLoggedIn ? (
-    <CgProfile size={28} className="cursor-pointer" />
-  ) : (
-        <button className="border border-[#3A82A4] text-white bg-[#3A82A4] px-5 py-2 rounded-lg transition-[padding] duration-300 hover:scale-105">
+
+{isLoggedIn ? (
+  <Link to="/profile/edit_profile">
+    <CgProfile className="bg-[#3A82A4] rounded-full text-[35px] text-white p-1 cursor-pointer" />
+  </Link>
+) : (
+  <Link to="/login">
+    <button className="border border-[#3A82A4] text-white bg-[#3A82A4] px-5 py-2 rounded-lg hover:scale-105">
       Login
     </button>
-  )
-}
-    </Link>
-  )}
+  </Link>
+)}
 </div>
 
   </div>

@@ -17,6 +17,7 @@ import Order_History from './Pages/Profile/Order_History'
 import Track_Order from './Pages/Track_Order'
 import Works from './Pages/Works'
 import Pricing from './Pages/Pricing'
+import ProtectedRoute from './Pages/ProtectedRoute'
 // import Logout from './Pages/Logout'
 
 const App = () => {
@@ -32,11 +33,14 @@ const App = () => {
           index: true,
           element: <Home />,
         },
-
-        {
-          path: "place_order",
-          element: <Place_order />,
-        },
+{
+  path: "place_order",
+  element: (
+    <ProtectedRoute>
+      <Place_order />
+    </ProtectedRoute>
+  ),
+      },
         {
           path:"how_it_works",
           element:<Works/>
@@ -59,10 +63,14 @@ const App = () => {
           path: "view_services",
           element:<Services/>
         },
-        {
-          path:"track_order",
-          element:<Track_Order/>
-        },
+{
+  path:"track_order",
+  element:(
+    <ProtectedRoute>
+      <Track_Order/>
+    </ProtectedRoute>
+  )
+},
 
         // ✅ Profile Parent Route
         {
@@ -98,15 +106,17 @@ const App = () => {
       ]
     },
 
+
     {
       path: "login",
       element: <Login />,
     },
 
     {
-      path: "signup",
+      path: "/signup",
       element: <Signup />,
-    }
+    },
+    
 
   ])
 
