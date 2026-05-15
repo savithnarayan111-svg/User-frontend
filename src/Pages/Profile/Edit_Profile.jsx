@@ -99,7 +99,7 @@ const Edit_Profile = () => {
               onChange={handleChange}
               readOnly={!editing}
               className={`w-full mt-2 p-3 border ${
-                editing ? "border-[#3A82A4]" : "border-gray-500"
+                editing ? "border-[#3A82A4]" : "border-gray-200"
               }`}
             />
           </div>
@@ -129,7 +129,7 @@ const Edit_Profile = () => {
             onChange={handleChange}
             readOnly={!editing}
             className={`w-full mt-2 p-3 border ${
-              editing ? "border-[#3A82A4]" : "border-gray-500"
+              editing ? "border-[#3A82A4]" : "border-gray-200"
             }`}
           />
         </div>
@@ -165,9 +165,7 @@ const Edit_Profile = () => {
             `}>
             SAVE
           </button>
-
         </div>
-
       </div>
     </form>
 

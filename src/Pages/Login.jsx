@@ -18,7 +18,6 @@ const Login = () => {
       [e.target.name]: e.target.value
     });
   };
-
 const handleLogin = (e) => {
   e.preventDefault();
 
@@ -26,15 +25,18 @@ const handleLogin = (e) => {
 
   api.post("user/login/", formData)
     .then((res) => {
+
+      console.log(res.data);
+
       localStorage.setItem("access", res.data.access);
       localStorage.setItem("refresh", res.data.refresh);
 
       console.log("Login success");
 
-      navigate(from); // ✅ redirect properly
+      navigate(from);
     })
     .catch((err) => {
-      console.log(err);
+      console.log(err.response?.data);
       alert("Invalid login credentials");
     });
 };

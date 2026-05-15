@@ -1,18 +1,10 @@
-// import axios from "axios";
-
-// const api=axios.create({
-//     baseURL:"http://127.0.0.1:8000/api/",
-//     withCredentials:true,
-// });
-
-// export default api;
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://127.0.0.1:8000/api",
+  baseURL: "http://127.0.0.1:8000/api/",
 });
 
-// attach access token
+// attach token
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("access");
 
@@ -23,13 +15,13 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// refresh logic
+// handle expiry
 api.interceptors.response.use(
   (res) => res,
   async (err) => {
     const originalRequest = err.config;
 
-    if (err.response?.status === 401 && !originalRequest._retry) {
+    if (err.response?.data?.code === "token_not_valid" && !originalRequest._retry) {
       originalRequest._retry = true;
 
       const refresh = localStorage.getItem("refresh");
@@ -40,11 +32,13 @@ api.interceptors.response.use(
           { refresh }
         );
 
-        localStorage.setItem("access", res.data.access);
+        const newAccess = res.data.access;
 
-        originalRequest.headers.Authorization = `Bearer ${res.data.access}`;
+        localStorage.setItem("access", newAccess);
 
-        return api(originalRequest); // retry
+        originalRequest.headers.Authorization = `Bearer ${newAccess}`;
+
+        return api(originalRequest);
       } catch (error) {
         localStorage.clear();
         window.location.href = "/login";

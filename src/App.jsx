@@ -18,10 +18,16 @@ import Track_Order from './Pages/Track_Order'
 import Works from './Pages/Works'
 import Pricing from './Pages/Pricing'
 import ProtectedRoute from './Pages/ProtectedRoute'
+import Checkout from './Pages/Checkout'
 // import Logout from './Pages/Logout'
+import { Elements } from "@stripe/react-stripe-js";
+// import { loadStripe } from "@stripe/stripe-js";
+import { stripePromise } from "./utils/Stripe";
+import PaymentSuccess from './Pages/PaymentSuccess'
 
-const App = () => {
 
+  // const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
+  const App = () => {
   const router = createBrowserRouter([
     {
       path: "/",
@@ -71,6 +77,37 @@ const App = () => {
     </ProtectedRoute>
   )
 },
+{
+  path: "checkout",
+  element: (
+    <ProtectedRoute>
+<Elements 
+  stripe={stripePromise}
+  options={{
+    wallets: {
+      applePay: "never",
+      googlePay: "never",
+    },
+  }}
+>
+  <Checkout />
+</Elements>
+    </ProtectedRoute>
+  )
+},
+{
+  path: "/payment-success",
+  element: <PaymentSuccess />,
+},
+// {
+//   path:"checkout",
+//   element:(
+//     <ProtectedRoute>
+//       <Checkout/>
+//     </ProtectedRoute>
+//   )
+// },
+
 
         // ✅ Profile Parent Route
         {
