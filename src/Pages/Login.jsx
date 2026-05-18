@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "../styles/Login.css";
+import "../Styles/Login.css";
 import { useNavigate,useLocation } from "react-router-dom";
 import api from "../api/api";
 import { Link } from "react-router-dom";

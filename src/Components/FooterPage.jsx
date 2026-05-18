@@ -1,5 +1,4 @@
 import React from 'react'
-import "../styles/Home.css";
 import logo from "../assets/logo.png"
 import { Link } from 'react-router-dom';
 import { CiLocationOn } from "react-icons/ci";

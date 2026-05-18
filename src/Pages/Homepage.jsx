@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "../styles/Home.css";
+import "../Styles/Home.css";
 import home from "../assets/home.png"
 import s3 from "../assets/s3.png"
 import call from "../assets/call.png"
