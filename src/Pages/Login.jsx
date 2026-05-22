@@ -1,99 +1,122 @@
 import React, { useState } from "react";
-import "../Styles/Login.css";
-import { useNavigate,useLocation } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import api from "../api/api";
-import { Link } from "react-router-dom";
 
 const Login = () => {
   const navigate = useNavigate();
-  const location = useLocation(); // ✅ here
+  const location = useLocation();
 
   const [formData, setFormData] = useState({
     email: "",
     password: ""
   });
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
   };
-const handleLogin = (e) => {
-  e.preventDefault();
 
-  const from = location.state?.from?.pathname || "/";
+  const handleLogin = (e) => {
+    e.preventDefault();
 
-  api.post("user/login/", formData)
-    .then((res) => {
+    const from = location.state?.from?.pathname || "/";
 
-      console.log(res.data);
+    api.post("user/login/", formData)
+      .then((res) => {
 
-      localStorage.setItem("access", res.data.access);
-      localStorage.setItem("refresh", res.data.refresh);
+        console.log(res.data);
 
-      console.log("Login success");
+        localStorage.setItem("access", res.data.access);
+        localStorage.setItem("refresh", res.data.refresh);
 
-      navigate(from);
-    })
-    .catch((err) => {
-      console.log(err.response?.data);
-      alert("Invalid login credentials");
-    });
-};
+        console.log("Login success");
+
+        navigate(from);
+      })
+      .catch((err) => {
+        console.log(err.response?.data);
+        alert("Invalid login credentials");
+      });
+  };
 
   return (
-    <div className="login-container">
-      <div className="login-card">
+    <div className="min-h-screen flex items-center justify-center bg-[#f4f6f8] px-4">
 
-        <h2>Welcome Back</h2>
-        <p className="sub-text">Sign in to your account</p>
+      <div className="bg-white w-full max-w-[360px] p-8 rounded-lg shadow-[0_5px_20px_rgba(0,0,0,0.08)] border-2 border-[#3fa3ff]">
 
-        {/* ✅ FORM ADDED */}
-        <form onSubmit={handleLogin}>
+        <h2 className="text-3xl font-bold text-center mb-1">
+          Welcome Back
+        </h2>
+
+        <p className="text-center text-gray-500 text-sm mb-5">
+          Sign in to your account
+        </p>
+
+        <form onSubmit={handleLogin} className="flex flex-col">
 
           <input
             type="text"
             name="email"
             placeholder="Email"
-            className="input-field"
             value={formData.email}
             onChange={handleChange}
+            className="w-full p-3 mb-3 border border-gray-300 rounded-md outline-none"
           />
 
           <input
             type="password"
             name="password"
             placeholder="Enter password"
-            className="input-field"
             value={formData.password}
             onChange={handleChange}
+            className="w-full p-3 mb-3 border border-gray-300 rounded-md outline-none"
           />
 
-          <div className="login-options">
-            <label>
-              <input type="checkbox" /> Remember me
+          <div className="flex justify-between items-center text-xs mb-4">
+
+            <label className="flex items-center gap-1">
+              <input type="checkbox" />
+              Remember me
             </label>
-          <Link to="/forgot-password">Forgot password?</Link>
+
+            <Link
+              to="/forgot-password"
+              className="text-[#2a7fa5]"
+            >
+              Forgot password?
+            </Link>
+
           </div>
 
-          {/* ✅ submit button */}
-          <button type="submit" className="signin-btn">
+          <button
+            type="submit"
+            className="w-full py-3 bg-[#2a7fa5] text-white rounded-md mb-4"
+          >
             Sign in
           </button>
 
         </form>
 
-        <div className="google-login">
-          <button className="google-btn">
+        <div>
+          <button className="w-full py-3 bg-[#333] text-white rounded-md">
             Or sign in with Google
           </button>
         </div>
 
-        <p className="signup">
-          Don't have an account? <Link to="/signup">Register now</Link>
+        <p className="text-center text-sm mt-4">
+          Don't have an account?{" "}
+          <Link
+            to="/signup"
+            className="text-[#2a7fa5] no-underline"
+          >
+            Register now
+          </Link>
         </p>
 
       </div>
+
     </div>
   );
 };

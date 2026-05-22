@@ -70,7 +70,7 @@ import PaymentSuccess from './Pages/PaymentSuccess'
           element:<Services/>
         },
 {
-  path:"track_order",
+  path:"/track_order",
   element:(
     <ProtectedRoute>
       <Track_Order/>

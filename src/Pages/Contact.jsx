@@ -126,7 +126,7 @@ const handleSubmit = async (e) => {
 </div>
 </form>
 </div>
-<div className='w-full bg-cyan-500 h-70'></div>
+{/* <div className='w-full bg-cyan-500 h-70'></div> */}
 
 </>
 )

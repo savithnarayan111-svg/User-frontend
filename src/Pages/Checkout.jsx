@@ -112,28 +112,135 @@
 
 // export default Checkout;
 
+// import {
+//   CardElement,
+//   useStripe,
+//   useElements,
+// } from "@stripe/react-stripe-js";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   CardElement,
   useStripe,
   useElements,
 } from "@stripe/react-stripe-js";
-
 import api from "../api/api";
+
+
+
+
 
 const Checkout = () => {
 
   const stripe = useStripe();
   const elements = useElements();
+  const navigate = useNavigate();
 
-  const handlePayment = async () => {
+  // STATES
 
-    try {
+  const [Bag_Type, setBag_Type] = useState("small");
+  const [count, setCount] = useState(1);
+  const [deliveryType, setDeliveryType] = useState("normal");
 
-      const token = localStorage.getItem("access");
+  // PRICES
 
-      const res = await api.post(
-        "user/create_payment_intent/",
-        { amount: 100 },
+  const smallPrice = 100;
+  const largePrice = 200;
+
+  const bagPrice =
+    Bag_Type === "small"
+      ? smallPrice
+      : largePrice;
+
+  const deliveryCharge =
+    deliveryType === "express"
+      ? 50
+      : 0;
+
+  const total =
+    bagPrice * count + deliveryCharge;
+
+  // PAYMENT
+const handlePayment = async () => {
+
+  try {
+
+    const token = localStorage.getItem("access");
+
+    // 1. CREATE ORDER
+
+    const orderRes = await api.post(
+      "user/order/",
+      {
+        Bag_type: Bag_Type,
+        quantity: count,
+        Delivery_Type: deliveryType,
+        amount: total,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    console.log("Order Response:", orderRes.data);
+
+    // ORDER ID
+
+    const orderId = orderRes.data.order_id;
+
+    // 2. CREATE PAYMENT INTENT
+
+const paymentRes = await api.post(
+  "user/create_payment_intent/",
+  {
+    Bag_type: Bag_Type,
+    count: count,
+    delivery_type: deliveryType,
+  },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    console.log(
+      "Payment Intent:",
+      paymentRes.data
+    );
+
+    // CLIENT SECRET
+
+    const clientSecret =
+      paymentRes.data.client_secret;
+
+    // 3. CONFIRM PAYMENT
+
+    const result =
+      await stripe.confirmCardPayment(
+        clientSecret,
+        {
+          payment_method: {
+            card: elements.getElement(
+              CardElement
+            ),
+          },
+        }
+      );
+
+    console.log("Stripe Result:", result);
+
+    // 4. PAYMENT FAILED
+
+    if (result.error) {
+
+      await api.patch(
+        `user/order_status/${orderId}/`,
+        {
+          status: "FAILED",
+        },
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -141,42 +248,47 @@ const Checkout = () => {
         }
       );
 
-      const clientSecret = res.data.client_secret;
+      alert(result.error.message);
 
-      const result = await stripe.confirmCardPayment(
-        clientSecret,
+    }
+
+    // 5. PAYMENT SUCCESS
+
+    else if (
+      result.paymentIntent.status ===
+      "succeeded"
+    ) {
+
+      await api.patch(
+        `user/order_status/${orderId}/`,
         {
-          payment_method: {
-            card: elements.getElement(CardElement),
+          status: "SUCCESS",
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
           },
         }
       );
 
-      if (result.error) {
+      alert("Payment Successful ✅");
 
-        alert(result.error.message);
-
-      } else if (
-        result.paymentIntent.status === "succeeded"
-      ) {
-
-        alert("Payment successful ✅");
-      }
-
-    } catch (error) {
-
-      console.log(
-        "Catch error:",
-        error.response?.data
-      );
-
-      alert(
-        error.response?.data?.error ||
-        "Payment failed"
-      );
+      navigate("/track_order");
     }
-  };
 
+  } catch (error) {
+
+    // console.log(
+    //   "Catch Error:",
+    //   error.response?.data
+    // );
+
+    alert(
+      error.response?.data?.error ||
+      "Payment Failed"
+    );
+  }
+};
   return (
 
     <div className="min-h-screen bg-[#f5f5f7] flex justify-center items-center p-6">
@@ -192,88 +304,112 @@ const Checkout = () => {
             <div className="flex items-center gap-3 mb-8">
 
               <div className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-bold">
-                P
+                C
               </div>
 
               <span className="font-semibold text-xl">
-                Powdur
+                ComfortPlus
               </span>
 
-              <span className="bg-orange-200 text-orange-700 px-3 py-1 rounded-full text-sm font-semibold">
+              {/* <span className="bg-orange-200 text-orange-700 px-3 py-1 rounded-full text-sm font-semibold">
                 TEST MODE
-              </span>
+              </span> */}
 
             </div>
 
             <h2 className="text-gray-500 text-lg mb-2">
-              Pay Powdur
+              Laundry Payment
             </h2>
 
             <h1 className="text-5xl font-bold mb-10">
-              $134.00
+              ₹{total}
             </h1>
 
-            {/* PRODUCTS */}
+            {/* CALCULATION FIELDS */}
 
             <div className="space-y-6">
 
-              <div className="flex justify-between items-center">
+              {/* BAG TYPE */}
 
-                <div className="flex gap-4">
+              <div>
 
-                  <img
-                    src="https://images.unsplash.com/photo-1585386959984-a41552231658?q=80&w=200"
-                    alt=""
-                    className="w-16 h-16 rounded-lg object-cover"
-                  />
+                <label className="block mb-2 text-gray-600">
+                  Bag Type
+                </label>
 
-                  <div>
+                <select
+                  value={Bag_Type}
+                  onChange={(e) =>
+                    setBag_Type(
+                      e.target.value
+                    )
+                  }
+                  className="w-full border p-4 rounded-xl outline-none"
+                >
 
-                    <h3 className="font-semibold">
-                      Pure set
-                    </h3>
+                  <option value="small">
+                    Small Bag - ₹100
+                  </option>
 
-                    <p className="text-gray-500">
-                      Qty 1
-                    </p>
+                  <option value="large">
+                    Large Bag - ₹200
+                  </option>
 
-                  </div>
-
-                </div>
-
-                <p className="font-semibold">
-                  $65.00
-                </p>
+                </select>
 
               </div>
 
-              <div className="flex justify-between items-center">
+              {/* COUNT */}
 
-                <div className="flex gap-4">
+              <div>
 
-                  <img
-                    src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=200"
-                    alt=""
-                    className="w-16 h-16 rounded-lg object-cover"
-                  />
+                <label className="block mb-2 text-gray-600">
+                  Quantity
+                </label>
 
-                  <div>
+                <input
+                  type="number"
+                  min="1"
+                  value={count}
+                  onChange={(e) =>
+                    setCount(
+                      Number(
+                        e.target.value
+                      )
+                    )
+                  }
+                  className="w-full border p-4 rounded-xl outline-none"
+                />
 
-                    <h3 className="font-semibold">
-                      Pure glow cream
-                    </h3>
+              </div>
 
-                    <p className="text-gray-500">
-                      Qty 2
-                    </p>
+              {/* DELIVERY */}
 
-                  </div>
+              <div>
 
-                </div>
+                <label className="block mb-2 text-gray-600">
+                  Delivery Type
+                </label>
 
-                <p className="font-semibold">
-                  $64.00
-                </p>
+                <select
+                  value={deliveryType}
+                  onChange={(e) =>
+                    setDeliveryType(
+                      e.target.value
+                    )
+                  }
+                  className="w-full border p-4 rounded-xl outline-none"
+                >
+
+                  <option value="normal">
+                    Normal Delivery
+                  </option>
+
+                  <option value="express">
+                    Express Delivery (+₹50)
+                  </option>
+
+                </select>
 
               </div>
 
@@ -285,22 +421,43 @@ const Checkout = () => {
 
               <div className="flex justify-between text-gray-600">
 
-                <span>Subtotal</span>
-                <span>$129.00</span>
+                <span>Bag Price</span>
+
+                <span>
+                  ₹{bagPrice}
+                </span>
 
               </div>
 
               <div className="flex justify-between text-gray-600">
 
-                <span>Shipping</span>
-                <span>$5.00</span>
+                <span>Count</span>
+
+                <span>
+                  {count}
+                </span>
 
               </div>
 
-              <div className="flex justify-between font-bold text-xl pt-4 border-t">
+              <div className="flex justify-between text-gray-600">
 
-                <span>Total Due</span>
-                <span>$134.00</span>
+                <span>
+                  Delivery Charge
+                </span>
+
+                <span>
+                  ₹{deliveryCharge}
+                </span>
+
+              </div>
+
+              <div className="flex justify-between font-bold text-2xl pt-4 border-t">
+
+                <span>Total</span>
+
+                <span>
+                  ₹{total}
+                </span>
 
               </div>
 
@@ -308,13 +465,17 @@ const Checkout = () => {
 
           </div>
 
-          <div className="mt-10 text-sm text-gray-400 flex gap-5">
+          {/* <div className="mt-10 text-sm text-gray-400 flex gap-5">
 
-            <span>Powered by Stripe</span>
+            <span>
+              Powered by Stripe
+            </span>
+
             <span>Terms</span>
+
             <span>Privacy</span>
 
-          </div>
+          </div> */}
 
         </div>
 
@@ -323,7 +484,9 @@ const Checkout = () => {
         <div className="p-10">
 
           <button className="w-full bg-black text-white py-4 rounded-xl text-lg font-semibold mb-8">
-             Pay
+
+            Pay ₹{total}
+
           </button>
 
           <div className="flex items-center gap-4 mb-8">
@@ -338,7 +501,7 @@ const Checkout = () => {
 
           </div>
 
-          {/* SHIPPING */}
+          {/* EMAIL */}
 
           <div className="space-y-5">
 
@@ -353,55 +516,6 @@ const Checkout = () => {
                 placeholder="Enter your email"
                 className="w-full border rounded-xl p-4 outline-none focus:ring-2 focus:ring-black"
               />
-
-            </div>
-
-            <div>
-
-              <label className="text-sm text-gray-600 mb-2 block">
-                Shipping information
-              </label>
-
-              <input
-                type="text"
-                placeholder="Name"
-                className="w-full border rounded-t-xl p-4 outline-none"
-              />
-
-              <select className="w-full border-x border-b p-4 outline-none">
-
-                <option>United States</option>
-                <option>India</option>
-
-              </select>
-
-              <input
-                type="text"
-                placeholder="Address"
-                className="w-full border-x border-b p-4 outline-none"
-              />
-
-              <input
-                type="text"
-                placeholder="City"
-                className="w-full border-x border-b p-4 outline-none"
-              />
-
-              <div className="grid grid-cols-2">
-
-                <input
-                  type="text"
-                  placeholder="State"
-                  className="border-x border-b p-4 outline-none"
-                />
-
-                <input
-                  type="text"
-                  placeholder="ZIP"
-                  className="border-r border-b p-4 outline-none"
-                />
-
-              </div>
 
             </div>
 
@@ -421,7 +535,8 @@ const Checkout = () => {
                       base: {
                         fontSize: "16px",
                         color: "#32325d",
-                        fontFamily: "Arial, sans-serif",
+                        fontFamily:
+                          "Arial, sans-serif",
                         "::placeholder": {
                           color: "#a0aec0",
                         },
@@ -437,22 +552,6 @@ const Checkout = () => {
 
             </div>
 
-            {/* CHECKBOX */}
-
-            <div className="flex items-center gap-3">
-
-              <input
-                type="checkbox"
-                defaultChecked
-                className="w-4 h-4"
-              />
-
-              <p className="text-gray-600 text-sm">
-                Billing address is same as shipping
-              </p>
-
-            </div>
-
             {/* BUTTON */}
 
             <button
@@ -460,7 +559,9 @@ const Checkout = () => {
               disabled={!stripe}
               className="w-full bg-[#2f2648] hover:bg-[#241c3d] transition-all duration-300 text-white py-4 rounded-xl text-lg font-semibold"
             >
-              Pay
+
+              Pay ₹{total}
+
             </button>
 
           </div>

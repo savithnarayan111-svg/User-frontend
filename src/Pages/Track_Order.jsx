@@ -3,20 +3,13 @@ import { MdPayment } from "react-icons/md";
 import { IoPrint } from "react-icons/io5";
 import { MdOutlineFileDownload } from "react-icons/md";
 import { track_order } from '../utils/comfort';
-
+import { Link } from 'react-router-dom';
 import Timeline from '@mui/lab/Timeline';
 import TimelineItem from '@mui/lab/TimelineItem';
 import TimelineSeparator from '@mui/lab/TimelineSeparator';
 import TimelineConnector from '@mui/lab/TimelineConnector';
 import TimelineContent from '@mui/lab/TimelineContent';
-// import TimelineOppositeContent from '@mui/lab/TimelineOppositeContent';
 import TimelineDot from '@mui/lab/TimelineDot';
-
-// import FastfoodIcon from '@mui/icons-material/Fastfood';
-// import LaptopMacIcon from '@mui/icons-material/LaptopMac';
-// import HotelIcon from '@mui/icons-material/Hotel';
-// import RepeatIcon from '@mui/icons-material/Repeat';
-
 import Typography from '@mui/material/Typography';
 
 const Track_Order = () => {
@@ -282,8 +275,8 @@ const pendingDot = {
   {/* Buttons */}
 
   <div className="flex justify-center gap-6 py-6">
-    <button className="rounded-[5px]  border-2 border-[#3A82A4] py-2 px-4 text-gray-600 hover:bg-[#3A82A4] hover:text-white">Contact support</button>
-    <button className="rounded-[5px]  border-2 border-[#3A82A4] py-2 px-4 text-gray-600 hover:bg-[#3A82A4] hover:text-white">View order details</button>
+   <Link to="/contact"> <button className="rounded-[5px]  border-2 border-[#3A82A4] py-2 px-4 text-gray-600 hover:bg-[#3A82A4] hover:text-white">Contact support</button></Link>
+    <Link to="/Order_history"><button className="rounded-[5px]  border-2 border-[#3A82A4] py-2 px-4 text-gray-600 hover:bg-[#3A82A4] hover:text-white">View order details</button></Link>
   </div>
 </div>
     </div>

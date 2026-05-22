@@ -1,8 +1,10 @@
 import React from 'react'
 import axios from 'axios'
 import api from '../api/api'
+import { useNavigate } from 'react-router-dom'
 
 const Place_order = () => {
+    const navigate=useNavigate();
     const handleSubmit=async (e) => {
         e.preventDefault();
 
@@ -13,8 +15,8 @@ const formData = {
   street: e.target.street.value,
   city: e.target.city.value,
   zipcode: e.target.zipcode.value,
-  service: e.target.service.value,
-  size: e.target.size.value,
+//   service: e.target.service.value,
+//   size: e.target.size.value,
   date: e.target.date.value,
   time: e.target.time.value,
 };
@@ -23,6 +25,7 @@ try {
     const res =await api.post("user/place_order/",formData);
     console.log(res.data);
     alert("Order Confirmed")
+    navigate("/checkout")
     
 }
 catch(error){
@@ -90,11 +93,11 @@ catch(error){
 {/* SERVICE DETAILS */}
 
 <div className="px-[50px] py-5">
-    <h1 className="text-lg pb-8 font-semibold">Service Details</h1>
+    {/* <h1 className="text-lg pb-8 font-semibold">Service Details</h1> */}
 
     <div className="space-y-4">
 
-        <div>
+        {/* <div>
     <h3 className="pb-1">Select Service</h3>
 <select defaultValue="" className="w-full h-[50px] bg-white p-2 text-sm rounded-md" name="service">
     <option value=""  disabled  hidden >select a service..</option>
@@ -105,9 +108,9 @@ catch(error){
 
 </select>
 
-        </div>
-<h3 className="font-bold">Select Size</h3>
-<div className='flex space-x-9'>
+        </div> */}
+{/* <h3 className="font-bold">Select Size</h3> */}
+{/* <div className='flex space-x-9'>
 <label className="flex items-center gap-2 ">
   <input type="radio" name="size" value="small" />Small</label>
 
@@ -115,15 +118,14 @@ catch(error){
   <input type="radio" name="size" value="large" />Large</label>
 <label className="flex items-center gap-2 ">
   <input type="radio" name="size" value="others" />Others</label>
-</div>
-
-<h3 className="font-bold">Service Type</h3>
+</div> */}
+{/* <h3 className="font-bold">Service Type</h3>
 <div className='flex space-x-9'>
 <label className="flex items-center gap-2 ">
         <input type="radio" name="service_type" value="normal" />Normal</label>
 <label className="flex items-center gap-2 ">
        <input type="radio" name="service_type" value="express" />Express</label>
-</div>
+</div> */}
 
         <div className="flex gap-4">
             <div className="flex-1">         

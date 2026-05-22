@@ -49,7 +49,7 @@ const Profile = () => {
       </div>
 
       {/* Right Side */}
-      <div className="w-[700px] min-h-[450px] bg-gray-100 p-6">
+      <div className="w-[700px] min-h-[450px] p-6">
 
         {/* Static Heading */}
         <h1 className="text-[30px] font-semibold text-center mb-20 mt-10">
