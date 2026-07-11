@@ -2,7 +2,6 @@ import React from 'react'
 import { MdPayment } from "react-icons/md";
 import { IoPrint } from "react-icons/io5";
 import { MdOutlineFileDownload } from "react-icons/md";
-import { track_order } from '../utils/comfort';
 import { Link } from 'react-router-dom';
 import Timeline from '@mui/lab/Timeline';
 import TimelineItem from '@mui/lab/TimelineItem';
@@ -13,29 +12,29 @@ import TimelineDot from '@mui/lab/TimelineDot';
 import Typography from '@mui/material/Typography';
 
 const Track_Order = () => {
-const completedDot = {
-  backgroundColor: '#2F5D6E',
-  color: '#fff',
-  width: 42,
-  height: 42,
-  borderRadius: '50%',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center'
-}
+  const completedDot = {
+    backgroundColor: '#2F5D6E',
+    color: '#fff',
+    width: 42,
+    height: 42,
+    borderRadius: '50%',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center'
+  }
 
-const pendingDot = {
-  backgroundColor: '#E5E7EB',
-  border: '2px solid #2F5D6E',
-  color: '#000',
-  width: 42,
-  height: 42,
-  borderRadius: '50%',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  fontWeight: 'bold'
-}
+  const pendingDot = {
+    backgroundColor: '#E5E7EB',
+    border: '2px solid #2F5D6E',
+    color: '#000',
+    width: 42,
+    height: 42,
+    borderRadius: '50%',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    fontWeight: 'bold'
+  }
   return (
     <div className='max-w-4xl mx-auto'>
 
@@ -108,112 +107,112 @@ const pendingDot = {
 
 
       <div className="w-full max-w-[878px] bg-white rounded-md shadow-xl my-9 px-8 py-10">
-<Timeline
-  position="right"
-  sx={{
-    px: 8,
-    py: 8,
+        <Timeline
+          position="right"
+          sx={{
+            px: 8,
+            py: 8,
 
-    [`& .MuiTimelineItem-root:before`]: {
-      flex: 0,
-      padding: 0
-    },
+            [`& .MuiTimelineItem-root:before`]: {
+              flex: 0,
+              padding: 0
+            },
 
-    [`& .MuiTimelineConnector-root`]: {
-      backgroundColor: '#2F5D6E',
-      width: '2px',
-      marginTop: '-2px',
-      marginBottom: '-2px'
-    },
+            [`& .MuiTimelineConnector-root`]: {
+              backgroundColor: '#2F5D6E',
+              width: '2px',
+              marginTop: '-2px',
+              marginBottom: '-2px'
+            },
 
-    [`& .MuiTimelineSeparator-root`]: {
-      marginRight: '20px' // spacing between line & content
-    }
-  }}
->
-  {/* Step 1 (Completed) */}
- {/* 1 */}
-<TimelineItem sx={{ minHeight: 90 }}>
-  <TimelineSeparator>
-    
-    <TimelineDot sx={pendingDot}>1</TimelineDot>
-    <TimelineConnector />
-  </TimelineSeparator>
+            [`& .MuiTimelineSeparator-root`]: {
+              marginRight: '20px' // spacing between line & content
+            }
+          }}
+        >
+          {/* Step 1 (Completed) */}
+          {/* 1 */}
+          <TimelineItem sx={{ minHeight: 90 }}>
+            <TimelineSeparator>
 
-  <TimelineContent sx={{ py: 2 }}>
-    <Typography fontWeight="bold">Order Confirmed</Typography>
-    <Typography variant="body2" >
-      Your order has been successfully placed and confirmed.
-    </Typography>
-    <Typography variant="caption" >
-      2025-1-2 10:00AM
-    </Typography>
-  </TimelineContent>
-</TimelineItem>
+              <TimelineDot sx={pendingDot}>1</TimelineDot>
+              <TimelineConnector />
+            </TimelineSeparator>
 
-{/* 2 */}
-<TimelineItem sx={{ minHeight: 90 }}>
-  <TimelineSeparator>
-    <TimelineConnector />
-    <TimelineDot sx={pendingDot}>2</TimelineDot>
-    <TimelineConnector />
-  </TimelineSeparator>
+            <TimelineContent sx={{ py: 2 }}>
+              <Typography fontWeight="bold">Order Confirmed</Typography>
+              <Typography variant="body2" >
+                Your order has been successfully placed and confirmed.
+              </Typography>
+              <Typography variant="caption" >
+                2025-1-2 10:00AM
+              </Typography>
+            </TimelineContent>
+          </TimelineItem>
 
-  <TimelineContent sx={{ py: 2 }}>
-    <Typography fontWeight="bold">Pickup Scheduled</Typography>
-    <Typography variant="body2" >
-      Your pickup has been scheduled and a driver will arrive soon.
-    </Typography>
-  </TimelineContent>
-</TimelineItem>
+          {/* 2 */}
+          <TimelineItem sx={{ minHeight: 90 }}>
+            <TimelineSeparator>
+              <TimelineConnector />
+              <TimelineDot sx={pendingDot}>2</TimelineDot>
+              <TimelineConnector />
+            </TimelineSeparator>
 
-{/* 3 */}
-<TimelineItem sx={{ minHeight: 90 }}>
-  <TimelineSeparator>
-    <TimelineConnector />
-    <TimelineDot sx={pendingDot}>3</TimelineDot>
-    <TimelineConnector />
-  </TimelineSeparator>
+            <TimelineContent sx={{ py: 2 }}>
+              <Typography fontWeight="bold">Pickup Scheduled</Typography>
+              <Typography variant="body2" >
+                Your pickup has been scheduled and a driver will arrive soon.
+              </Typography>
+            </TimelineContent>
+          </TimelineItem>
 
-  <TimelineContent sx={{ py: 2 }}>
-    <Typography fontWeight="bold">Order Picked Up</Typography>
-    <Typography variant="body2" >
-      Your laundry items have been collected from your location.
-    </Typography>
-  </TimelineContent>
-</TimelineItem>
+          {/* 3 */}
+          <TimelineItem sx={{ minHeight: 90 }}>
+            <TimelineSeparator>
+              <TimelineConnector />
+              <TimelineDot sx={pendingDot}>3</TimelineDot>
+              <TimelineConnector />
+            </TimelineSeparator>
 
-{/* 4 */}
-<TimelineItem sx={{ minHeight: 90 }}>
-  <TimelineSeparator>
-    <TimelineConnector />
-    <TimelineDot sx={pendingDot}>4</TimelineDot>
-    <TimelineConnector />
-  </TimelineSeparator>
+            <TimelineContent sx={{ py: 2 }}>
+              <Typography fontWeight="bold">Order Picked Up</Typography>
+              <Typography variant="body2" >
+                Your laundry items have been collected from your location.
+              </Typography>
+            </TimelineContent>
+          </TimelineItem>
 
-  <TimelineContent sx={{ py: 2 }}>
-    <Typography fontWeight="bold">In Processing</Typography>
-    <Typography variant="body2" >
-      Your clothes are currently being cleaned and prepared.
-    </Typography>
-  </TimelineContent>
-</TimelineItem>
+          {/* 4 */}
+          <TimelineItem sx={{ minHeight: 90 }}>
+            <TimelineSeparator>
+              <TimelineConnector />
+              <TimelineDot sx={pendingDot}>4</TimelineDot>
+              <TimelineConnector />
+            </TimelineSeparator>
 
-{/* 5 */}
-<TimelineItem sx={{ minHeight: 90 }}>
-  <TimelineSeparator>
-    <TimelineConnector />
-    <TimelineDot sx={pendingDot}>5</TimelineDot>
-  </TimelineSeparator>
+            <TimelineContent sx={{ py: 2 }}>
+              <Typography fontWeight="bold">In Processing</Typography>
+              <Typography variant="body2" >
+                Your clothes are currently being cleaned and prepared.
+              </Typography>
+            </TimelineContent>
+          </TimelineItem>
 
-  <TimelineContent sx={{ py: 2 }}>
-    <Typography fontWeight="bold">Ready</Typography>
-    <Typography variant="body2" color="text.secondary">
-      Your order has been delivered successfully.
-    </Typography>
-  </TimelineContent>
-</TimelineItem>
-</Timeline>
+          {/* 5 */}
+          <TimelineItem sx={{ minHeight: 90 }}>
+            <TimelineSeparator>
+              <TimelineConnector />
+              <TimelineDot sx={pendingDot}>5</TimelineDot>
+            </TimelineSeparator>
+
+            <TimelineContent sx={{ py: 2 }}>
+              <Typography fontWeight="bold">Ready</Typography>
+              <Typography variant="body2" color="text.secondary">
+                Your order has been delivered successfully.
+              </Typography>
+            </TimelineContent>
+          </TimelineItem>
+        </Timeline>
       </div>
 
       {/* Tracking Info */}
@@ -245,40 +244,40 @@ const pendingDot = {
           </div>
         ))}
       </div>
-<div className="flex gap-6">
-  <div className="bg-white rounded-md shadow-xl py-8 px-12 flex-1 h-[267px]">
-   <h1 className='font-bold text-[20px] pb-6'>Shipping Address</h1> 
-   <h2 className=' font-bold'>jhon</h2>
-   <h2 className='text-[#4A4A4A]'>jhon</h2>
-   <h2 className='text-[#4A4A4A] text-lg'>jhon</h2>
-   <h2 className='text-[#4A4A4A]'>jhon</h2>
-   <h2 className='text-[#4A4A4A]'>jhon</h2>
-  </div>
-  <div className="bg-white rounded-md shadow-xl py-8 px-12 flex-1 h-[267px]">
-    
-   <h1 className="font-bold text-[20px] pb-6 flex items-center gap-2">
-  <MdPayment/>
-  Payment Method
-</h1>
-   <h2 className=' font-bold'>credit card</h2>
-   <h2 className='text-[#4A4A4A]'>jhon</h2>
-   <h2 className='text-[#4A4A4A]'>jhon</h2>
-  </div>
-</div>
+      <div className="flex gap-6">
+        <div className="bg-white rounded-md shadow-xl py-8 px-12 flex-1 h-[267px]">
+          <h1 className='font-bold text-[20px] pb-6'>Shipping Address</h1>
+          <h2 className=' font-bold'>jhon</h2>
+          <h2 className='text-[#4A4A4A]'>jhon</h2>
+          <h2 className='text-[#4A4A4A] text-lg'>jhon</h2>
+          <h2 className='text-[#4A4A4A]'>jhon</h2>
+          <h2 className='text-[#4A4A4A]'>jhon</h2>
+        </div>
+        <div className="bg-white rounded-md shadow-xl py-8 px-12 flex-1 h-[267px]">
 
-{/* sixth card  */}
+          <h1 className="font-bold text-[20px] pb-6 flex items-center gap-2">
+            <MdPayment />
+            Payment Method
+          </h1>
+          <h2 className=' font-bold'>credit card</h2>
+          <h2 className='text-[#4A4A4A]'>jhon</h2>
+          <h2 className='text-[#4A4A4A]'>jhon</h2>
+        </div>
+      </div>
 
-<div className="w-full max-w-[878px] bg-white rounded-md shadow-xl my-9 p-9">
-  <h1 className="font-bold text-center text-[20px]">Need Help with your order?</h1>
-  <h4 className="text-center mt-1 font-semibold">Our support team is here to help you with any question</h4>
+      {/* sixth card  */}
 
-  {/* Buttons */}
+      <div className="w-full max-w-[878px] bg-white rounded-md shadow-xl my-9 p-9">
+        <h1 className="font-bold text-center text-[20px]">Need Help with your order?</h1>
+        <h4 className="text-center mt-1 font-semibold">Our support team is here to help you with any question</h4>
 
-  <div className="flex justify-center gap-6 py-6">
-   <Link to="/contact"> <button className="rounded-[5px]  border-2 border-[#3A82A4] py-2 px-4 text-gray-600 hover:bg-[#3A82A4] hover:text-white">Contact support</button></Link>
-    <Link to="/Order_history"><button className="rounded-[5px]  border-2 border-[#3A82A4] py-2 px-4 text-gray-600 hover:bg-[#3A82A4] hover:text-white">View order details</button></Link>
-  </div>
-</div>
+        {/* Buttons */}
+
+        <div className="flex justify-center gap-6 py-6">
+          <Link to="/contact"> <button className="rounded-[5px]  border-2 border-[#3A82A4] py-2 px-4 text-gray-600 hover:bg-[#3A82A4] hover:text-white">Contact support</button></Link>
+          <Link to="/Order_history"><button className="rounded-[5px]  border-2 border-[#3A82A4] py-2 px-4 text-gray-600 hover:bg-[#3A82A4] hover:text-white">View order details</button></Link>
+        </div>
+      </div>
     </div>
   )
 }

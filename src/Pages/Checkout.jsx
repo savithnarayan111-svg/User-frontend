@@ -168,10 +168,12 @@ const handlePayment = async () => {
     const token = localStorage.getItem("access");
 
     // 1. CREATE ORDER
-
+    const booking_order_id =
+         localStorage.getItem("booking_order_id");
     const orderRes = await api.post(
       "user/order/",
       {
+        booking_order_id,
         Bag_type: Bag_Type,
         quantity: count,
         Delivery_Type: deliveryType,
